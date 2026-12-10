@@ -1,35 +1,41 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-62SXBLGTXL"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-62SXBLGTXL');
 </script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulador de Prazos Judiciais - Belizza Araújo</title>
+<title>Simulador de Prazos Judiciais – TJPE | Belizza Araújo</title>
+
+<meta name="theme-color" content="#b76e79">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Prazos TJPE">
+
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Satisfy&display=swap');
-    
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Satisfy&display=swap');
+
     :root {
         --bg-body: #fdf7fa;
-        --bg-container: white;
+        --bg-container: #ffffff;
         --color-primary: #b76e79;
         --color-secondary: #d88fa0;
         --color-hover: #c5768b;
         --bg-box: #fff5f7;
-        --text-main: #444;
+        --text-main: #3d3d3d;
         --text-label: #7a4a52;
-        --border-color: #ddd;
+        --border-color: #e4cdd2;
+        --shadow-soft: 0 10px 30px rgba(183, 110, 121, 0.12);
     }
-    
+
     body.tema-azul {
         --bg-body: #f0f4f8;
         --color-primary: #4a7c9d;
@@ -37,312 +43,977 @@
         --color-hover: #6695b5;
         --bg-box: #eaf1f6;
         --text-label: #3b5a70;
+        --border-color: #c9dae6;
+        --shadow-soft: 0 10px 30px rgba(74, 124, 157, 0.12);
     }
 
     body.tema-cinza {
         --bg-body: #f4f4f4;
         --color-primary: #6c757d;
-        --color-secondary: #adb5bd;
-        --color-hover: #868e96;
+        --color-secondary: #98a1a8;
+        --color-hover: #7c858d;
         --bg-box: #e9ecef;
         --text-label: #495057;
+        --border-color: #ced4da;
+        --shadow-soft: 0 10px 30px rgba(108, 117, 125, 0.12);
     }
 
-    body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg-body); margin: 0; padding: 20px 10px; display: flex; justify-content: center; color: var(--text-main); transition: 0.3s; }
-    .container { background: var(--bg-container); width: 100%; max-width: 600px; margin: 0 auto; padding: 30px; border-radius: 18px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); border-top: 6px solid var(--color-primary); box-sizing: border-box; text-align: center; }
-    h1 { color: var(--color-primary); margin-bottom: 5px; font-size: 1.6em; }
-    .subtitulo { font-size: 0.9em; color: #888; margin-bottom: 20px; }
-    .satisfy { font-family: 'Satisfy', cursive; font-size: 1.1em; color: var(--color-primary); }
-    label { display: block; margin-top: 15px; text-align: left; font-weight: bold; color: var(--text-label); }
-    select, input { width: 100%; padding: 12px; margin-top: 5px; border-radius: 8px; border: 1px solid var(--border-color); box-sizing: border-box; font-size: 16px; }
-    
-    .checkbox-container { display: flex; align-items: center; margin-top: 20px; background: var(--bg-box); padding: 12px; border-radius: 8px; border: 1px dashed var(--color-secondary); box-sizing: border-box; }
-    .checkbox-container input { width: auto; margin-right: 10px; cursor: pointer; height: 20px; width: 20px; }
-    .checkbox-container label { margin-top: 0; font-size: 0.85em; cursor: pointer; color: var(--text-label); text-align: left; }
-
-    button { width: 100%; padding: 15px; margin-top: 20px; border: none; border-radius: 10px; background: var(--color-secondary); color: white; font-weight: bold; font-size: 1.1em; cursor: pointer; transition: 0.3s; }
-    button:hover { background: var(--color-hover); }
-    
-    .resultado { margin-top: 25px; background: var(--bg-box); padding: 20px; border-radius: 10px; text-align: left; border-left: 5px solid var(--color-secondary); display: none; box-sizing: border-box; }
-    #btnWhats { background-color: #25d366; display: none; margin-top: 10px; }
-       .aviso { 
-        margin-top: 40px; /* Aumentei de 30px para 60px para dar mais distância */
-        font-size: 0.75em; /* Diminuí de 0.85em para 0.75em para ficar bem discreto */
-        color: #999; 
-        line-height: 1.5; 
-        border-top: 1px solid #eee; /* Adicionei uma linha sutil para separar bem do conteúdo anterior */
-        padding-top: 15px;
+    * {
+        box-sizing: border-box;
     }
 
-    
-    .seletor-cor { background: #eee; padding: 10px; border-radius: 8px; display: inline-flex; gap: 10px; margin-bottom: 15px; align-items: center; }
-    .btn-cor { width: 25px; height: 25px; border-radius: 50%; cursor: pointer; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
-    .alerta { color: #d9534f; font-weight: bold; margin-top: 10px; padding: 10px; background: #f9d6d5; border-radius: 5px; text-align: center; }
+    body {
+        font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+        background: var(--bg-body);
+        margin: 0;
+        padding: 20px 12px 40px 12px;
+        display: flex;
+        justify-content: center;
+        color: var(--text-main);
+        transition: background 0.3s ease, color 0.3s ease;
+        line-height: 1.5;
+    }
 
-.fluxo-transicao {
-    text-align: center;
-    margin: 20px 0 10px 0;
-    color: #8c8c8c; /* Tom de cinza suave para não brigar com o rosa */
-}
+    .container {
+        background: var(--bg-container);
+        width: 100%;
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 28px 24px;
+        border-radius: 20px;
+        box-shadow: var(--shadow-soft);
+        border-top: 6px solid var(--color-primary);
+        text-align: center;
+    }
 
-.fluxo-transicao p {
-    font-size: 14px;
-    font-weight: 500;
-    margin-bottom: 8px;
-    font-family: sans-serif;
-}
+    .top-bar {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 12px;
+    }
 
-.linha-decorativa {
-    height: 1px;
-    background: linear-gradient(to right, transparent, #d3818e, transparent);
-    width: 80%;
-    margin: 0 auto;
-    opacity: 0.5;
-}
+    .seletor-cor {
+        background: #f1f1f1;
+        padding: 6px 14px;
+        border-radius: 99px;
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+    }
 
-.container-botoes-auxiliares {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 0 10px;
-}
+    .seletor-cor span {
+        font-size: 0.72rem;
+        color: #666;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+    }
 
-.btn-rosa {
-    flex: 1;
-    background-color: #d3818e; /* Cor baseada no seu print */
-    color: white;
-    border: none;
-    padding: 12px 5px;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 13px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-}
+    .btn-cor {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 2px solid #fff;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        transition: transform 0.2s;
+    }
 
-  
-    @media (max-width: 500px) { h1 { font-size: 1.3em; } }
+    .btn-cor:hover {
+        transform: scale(1.15);
+    }
+
+    h1 {
+        color: var(--color-primary);
+        margin: 6px 0 4px 0;
+        font-size: 1.65rem;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+    }
+
+    .subtitulo {
+        font-size: 0.9rem;
+        color: #777;
+        margin-bottom: 18px;
+    }
+
+    .satisfy {
+        font-family: 'Satisfy', cursive;
+        font-size: 1.25em;
+        color: var(--color-primary);
+    }
+
+    /* Seletor de Perfil */
+    .perfil-selector {
+        display: flex;
+        background: #f0f0f0;
+        border-radius: 14px;
+        padding: 5px;
+        margin: 14px 0 20px 0;
+        gap: 6px;
+    }
+
+    .btn-perfil {
+        flex: 1;
+        margin: 0;
+        padding: 11px 10px;
+        border-radius: 10px;
+        font-size: 0.92rem;
+        background: transparent;
+        color: #555;
+        border: none;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        font-weight: 600;
+        font-family: inherit;
+    }
+
+    .btn-perfil.ativo {
+        background: var(--color-primary);
+        color: #ffffff;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .btn-perfil:hover:not(.ativo) {
+        background: rgba(0, 0, 0, 0.05);
+    }
+
+    /* Caixa didática e alertas */
+    .info-card {
+        background: var(--bg-box);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-bottom: 18px;
+        text-align: left;
+        font-size: 0.86rem;
+        color: var(--text-label);
+    }
+
+    .info-card ul {
+        margin: 6px 0 0 0;
+        padding-left: 20px;
+    }
+
+    .info-card li {
+        margin-bottom: 4px;
+    }
+
+    label.campo-label {
+        display: block;
+        margin-top: 16px;
+        margin-bottom: 6px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--text-label);
+    }
+
+    select, input[type="date"], input[type="datetime-local"], input[type="number"] {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background-color: #fff;
+        font-size: 0.96rem;
+        font-family: inherit;
+        color: var(--text-main);
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    select:focus, input:focus {
+        outline: none;
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(183, 110, 121, 0.15);
+    }
+
+    .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .box-advogado {
+        background: var(--bg-box);
+        padding: 14px 16px;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        margin-top: 12px;
+        text-align: left;
+    }
+
+    .checkbox-container {
+        display: flex;
+        align-items: flex-start;
+        margin-top: 18px;
+        background: var(--bg-box);
+        padding: 13px 14px;
+        border-radius: 12px;
+        border: 1px dashed var(--color-secondary);
+        text-align: left;
+        gap: 10px;
+    }
+
+    .checkbox-container input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        margin-top: 2px;
+        cursor: pointer;
+        accent-color: var(--color-primary);
+        flex-shrink: 0;
+    }
+
+    .checkbox-container label {
+        margin: 0;
+        font-size: 0.85rem;
+        cursor: pointer;
+        color: var(--text-label);
+        line-height: 1.4;
+    }
+
+    .nota-municipal {
+        font-size: 0.78rem;
+        color: #666;
+        background: #f8f9fa;
+        border: 1px solid #e2e6ea;
+        border-radius: 8px;
+        padding: 8px 12px;
+        margin-top: 12px;
+        text-align: left;
+    }
+
+    button.btn-principal {
+        width: 100%;
+        padding: 15px;
+        margin-top: 20px;
+        border: none;
+        border-radius: 12px;
+        background: var(--color-primary);
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 1.05rem;
+        cursor: pointer;
+        transition: background 0.25s, transform 0.1s;
+        font-family: inherit;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    button.btn-principal:hover {
+        background: var(--color-hover);
+    }
+
+    button.btn-principal:active {
+        transform: scale(0.99);
+    }
+
+    /* Mensagem de erro inline */
+    .msg-erro {
+        display: none;
+        margin-top: 14px;
+        padding: 11px 14px;
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+        border-radius: 10px;
+        font-size: 0.88rem;
+        font-weight: 500;
+        text-align: left;
+    }
+
+    /* Área de Resultado */
+    .resultado {
+        margin-top: 24px;
+        background: var(--bg-box);
+        padding: 20px;
+        border-radius: 14px;
+        text-align: left;
+        border-left: 5px solid var(--color-primary);
+        display: none;
+    }
+
+    .card-vencimento {
+        border: 2px solid var(--color-primary);
+        padding: 16px;
+        border-radius: 12px;
+        background: #ffffff;
+        margin-bottom: 14px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        text-align: center;
+    }
+
+    .alerta-box {
+        padding: 12px 14px;
+        border-radius: 10px;
+        margin-bottom: 12px;
+        font-size: 0.86rem;
+        line-height: 1.45;
+        text-align: left;
+    }
+
+    .alerta-amarelo {
+        background-color: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeeba;
+    }
+
+    .alerta-azul {
+        background-color: #e8f4fd;
+        color: #0c5460;
+        border: 1px solid #bee5eb;
+    }
+
+    .alerta-vermelho {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    .alerta-tema {
+        background-color: #ffffff;
+        color: var(--text-label);
+        border: 1px solid var(--color-secondary);
+    }
+
+    /* Memória de Cálculo Expansível */
+    .btn-memoria {
+        width: 100%;
+        background: #ffffff;
+        color: var(--text-label);
+        border: 1px solid var(--border-color);
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: inherit;
+        transition: background 0.2s;
+    }
+
+    .btn-memoria:hover {
+        background: #f9f9f9;
+    }
+
+    .memoria-lista {
+        display: none;
+        background: #ffffff;
+        border: 1px solid var(--border-color);
+        border-top: none;
+        border-radius: 0 0 10px 10px;
+        padding: 12px;
+        max-height: 260px;
+        overflow-y: auto;
+        font-size: 0.82rem;
+    }
+
+    .memoria-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 8px;
+        border-bottom: 1px solid #f1f1f1;
+        gap: 8px;
+    }
+
+    .memoria-item:last-child {
+        border-bottom: none;
+    }
+
+    .badge-dia {
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.76rem;
+        white-space: nowrap;
+    }
+
+    .badge-contado { background: #e6f4ea; color: #137333; }
+    .badge-pulado { background: #fce8e6; color: #c5221f; }
+    .badge-inicio { background: #e8eaed; color: #3c4043; }
+    .badge-final { background: var(--color-primary); color: #ffffff; }
+
+    /* Botões de Ação Pós-Cálculo */
+    .acoes-resultado {
+        display: none;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        margin-top: 14px;
+    }
+
+    .btn-acao {
+        padding: 12px 8px;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.84rem;
+        cursor: pointer;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-family: inherit;
+        transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn-acao:hover {
+        opacity: 0.92;
+    }
+
+    .btn-copiar { background-color: var(--color-primary); }
+    .btn-whats { background-color: #25d366; }
+    .btn-ics { background-color: #3b5998; }
+
+    /* Seção Defensoria (Leigo) */
+    .fluxo-transicao {
+        text-align: center;
+        margin: 24px 0 12px 0;
+        color: #777;
+    }
+
+    .fluxo-transicao p {
+        font-size: 0.88rem;
+        margin-bottom: 8px;
+    }
+
+    .linha-decorativa {
+        height: 1px;
+        background: linear-gradient(to right, transparent, var(--color-secondary), transparent);
+        width: 85%;
+        margin: 0 auto;
+        opacity: 0.6;
+    }
+
+    .container-botoes-auxiliares {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn-auxiliar {
+        flex: 1;
+        background-color: var(--color-secondary);
+        color: #ffffff;
+        border: none;
+        padding: 12px 10px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-family: inherit;
+        transition: background 0.2s;
+    }
+
+    .btn-auxiliar:hover {
+        background-color: var(--color-hover);
+    }
+
+    .aviso-rodape {
+        margin-top: 32px;
+        font-size: 0.78rem;
+        color: #888;
+        line-height: 1.5;
+        border-top: 1px solid #eeeeee;
+        padding-top: 16px;
+    }
+
+    @media (max-width: 540px) {
+        .container { padding: 22px 16px; }
+        h1 { font-size: 1.4rem; }
+        .grid-2 { grid-template-columns: 1fr; }
+        .acoes-resultado { grid-template-columns: 1fr; }
+        .container-botoes-auxiliares { flex-direction: column; }
+    }
 </style>
-
-          <link rel="manifest" href="manifest.json">
-
-    <meta name="theme-color" content="#b76e79">
-
-    <meta name="mobile-web-app-capable" content="yes">
-
-    <meta name="apple-mobile-web-app-capable" content="yes">
-
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-
-    <meta name="apple-mobile-web-app-title" content="Prazos TJPE">
-
-
-
-    <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
-
-    <link rel="apple-touch-icon" href="icon.png">
-
 </head>
 
 <body>
 
 <div class="container">
-    <div class="seletor-cor">
-        <span style="font-size: 0.7em; color: #666; font-weight: bold;">Tema:</span>
-        <div class="btn-cor" style="background: #b76e79;" onclick="mudarTema('')"></div>
-        <div class="btn-cor" style="background: #4a7c9d;" onclick="mudarTema('tema-azul')"></div>
-        <div class="btn-cor" style="background: #6c757d;" onclick="mudarTema('tema-cinza')"></div>
+    <!-- Seletor de Tema -->
+    <div class="top-bar">
+        <div class="seletor-cor" title="Escolha a cor do aplicativo">
+            <span>Tema:</span>
+            <div class="btn-cor" style="background: #b76e79;" onclick="mudarTema('')" aria-label="Tema Rosa"></div>
+            <div class="btn-cor" style="background: #4a7c9d;" onclick="mudarTema('tema-azul')" aria-label="Tema Azul"></div>
+            <div class="btn-cor" style="background: #6c757d;" onclick="mudarTema('tema-cinza')" aria-label="Tema Cinza"></div>
+        </div>
     </div>
-
 
     <h1>🌸 Simulador de Prazos – TJPE</h1>
     <div class="subtitulo">
-        Aprenda e organize seus prazos judiciais - por Belizza Araújo
+        Aprenda e organize seus prazos judiciais – por <span class="satisfy">Belizza Araújo</span>
     </div>
 
- <div class="checkbox-container" style="border-style: solid; border-width: 1px; margin-bottom: 20px; display: block; text-align: left;">
-    <strong style="color: var(--text-label); display: block; margin-bottom: 5px;">📄 Papel na mão!</strong> 
-    <span style="font-size: 0.85em; color: var(--text-label); line-height: 1.4;">
-        Antes de calcular, encontre no mandado que o Oficial te entregou:
-    </span>
-    <ul style="margin: 8px 0 0 0; padding-left: 20px; font-size: 0.85em; color: var(--text-label);">
-        <li>O <strong>prazo</strong> para cumprimento (ex: 3 dias, 15 dias).</li>
-        <li>A <strong>data</strong> em que você recebeu o papel/PDF.</li>
-    </ul>
-</div>
-    <label>Área do processo:</label>
-    <select id="categoria" onchange="carregarSubcategorias()">
-        <option value="">Selecione a área...</option>
-        <option value="civil">Cível (Justiça Comum)</option>
-        <option value="juizado">Juizado Especial (Pequenas Causas)</option>
-        <option value="familia">Família (Curatela, Guarda, Divórcio e Alimentos)</option>
-        <option value="imobiliario">Imobiliário (Despejo/Saída)</option>
-      <option value="execucoes">Execução (Dívidas, Impostos e Penhoras)</option>
-        <option value="despachos">Ordens do Juiz em Processo Não Criminal (Despachos, Atos e Decisões)</option>
-        <option value="urgentes">Busca e Apreensão (Veículos e Outros)</option>
-        <option value="criminal">Criminal</option>
-        <option value="violencia">Violência Doméstica (Medidas Protetivas/Maria da Penha)</option>
-        <option value="eca">Infância e Juventude (Direitos de Crianças e Adolescentes)</option>
-      <option value="saude">Saúde e Medicamentos (Medicamentos, Cirurgias e Planos)</option> 
-      <option value="omissao">Sem prazo no papel</option>
-    </select>
+    <!-- Seletor de Perfil -->
+    <div class="perfil-selector" role="tablist">
+        <button type="button" id="btnPerfilLeigo" class="btn-perfil ativo" onclick="mudarPerfil('leigo')">👤 Sou Leigo(a)</button>
+        <button type="button" id="btnPerfilAdv" class="btn-perfil" onclick="mudarPerfil('advogado')">⚖️ Sou Advogado(a)/Servidor(a)</button>
+    </div>
 
-    <label>Tipo de documento recebido:</label>
-    <select id="ato">
-        <option value="">Selecione a área primeiro</option>
-    </select>
-  
-<label>Data que recebeu o papel (ou data da audiência de conciliação):</label> <input type="date" id="data">
- 
+    <!-- Quadro Didático Exclusivo para Leigo -->
+    <div id="instrucao-leigo" class="info-card">
+        <strong style="display: block; margin-bottom: 4px; font-size: 0.95rem;">📄 Papel na mão!</strong>
+        <span>Antes de calcular, procure no mandado ou carta que você recebeu:</span>
+        <ul>
+            <li>A <strong>área</strong> do processo e o <strong>prazo</strong> escrito (ex: 3 dias, 15 dias).</li>
+            <li>A <strong>data</strong> em que você recebeu o papel ou assinou o recibo.</li>
+        </ul>
+    </div>
 
-    <div class="checkbox-container">
+    <!-- Opções de Cálculo Exclusivas para Advogado -->
+    <div id="modo-advogado-opcoes" class="box-advogado" style="display: none;">
+        <div class="grid-2">
+            <div>
+                <label class="campo-label" style="margin-top: 0;">Modo de contagem:</label>
+                <select id="tipoCalculoAdv" onchange="alternarModoAdv()">
+                    <option value="tabela">Por Área e Ato Processual</option>
+                    <option value="livre">Contagem Rápida (Dias Livres)</option>
+                </select>
+            </div>
+            <div>
+                <label class="campo-label" style="margin-top: 0;">Marco Inicial (Art. 224 CPC):</label>
+                <select id="marcoInicialAdv" onchange="atualizarLabelData()">
+                    <option value="juntada">Juntada / Intimação PJe / Audiência</option>
+                    <option value="dje">Disponibilização no DJe</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bloco Seleção por Categoria e Ato -->
+    <div id="bloco-tabela">
+        <label class="campo-label" id="lbl-area">Área do processo:</label>
+        <select id="categoria" onchange="carregarSubcategorias()">
+            <option value="">Selecione a área...</option>
+            <option value="civil">1. Cível (Contratos, Cobranças e Outros)</option>
+            <option value="juizado">2. Juizado Especial (Pequenas Causas)</option>
+            <option value="familia">3. Família (Pensão, Guarda, Divórcio e Curatela)</option>
+            <option value="imobiliario">4. Imobiliário (Despejo e Saída de Imóvel)</option>
+            <option value="execucoes">5. Execução e Dívidas (Penhora, Impostos e Protestos)</option>
+            <option value="urgentes">6. Busca e Apreensão (Veículos e Bens)</option>
+            <option value="saude">7. Saúde (Planos, SUS, Medicamentos e Cirurgias)</option>
+            <option value="violencia">8. Violência Doméstica e Proteção (Lei Maria da Penha e Lei Henry Borel)</option>
+            <option value="eca">9. Infância e Juventude (ECA - Guarda e Ato Infracional)</option>
+            <option value="criminal">10. Criminal (Processos Criminais e Tribunal do Júri)</option>
+            <option value="despachos">11. Ordens Gerais do Juiz (Despachos e Decisões)</option>
+            <option value="omissao">12. Sem prazo escrito no papel (Omissão)</option>
+        </select>
+
+        <label class="campo-label" id="lbl-ato">Tipo de documento ou prazo:</label>
+        <select id="ato" onchange="verificarTipoInputData()">
+            <option value="">Selecione a área primeiro</option>
+        </select>
+    </div>
+
+    <!-- Bloco Contagem Livre (Advogado) -->
+    <div id="bloco-livre" class="box-advogado" style="display: none;">
+        <div class="grid-2">
+            <div>
+                <label class="campo-label" style="margin-top: 0;">Quantidade de dias:</label>
+                <input type="number" id="diasLivre" min="1" max="365" value="15" placeholder="Ex: 15">
+            </div>
+            <div>
+                <label class="campo-label" style="margin-top: 0;">Regra de contagem:</label>
+                <select id="tipoDiasLivre">
+                    <option value="uteis">Dias Úteis (CPC)</option>
+                    <option value="corridos">Dias Corridos (CPP / Leis Esp.)</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Campo de Data (ou Data+Hora para Saúde 24h/48h) -->
+    <div id="wrapper-data">
+        <label class="campo-label" id="lbl-data">Data que recebeu o papel (ou data da audiência):</label>
+        <input type="date" id="data">
+        <input type="datetime-local" id="dataHora" style="display: none;">
+    </div>
+
+    <!-- Ajuste automático aviso inline -->
+    <div id="aviso-ajuste-data" class="alerta-box alerta-azul" style="display: none; margin-top: 10px; margin-bottom: 0;"></div>
+
+    <!-- Checkbox Prazo em Dobro -->
+    <div class="checkbox-container" id="box-dobro">
         <input type="checkbox" id="prazoDobro">
-        <label for="prazoDobro">Sou assistido pela <strong>Defensoria Pública</strong> (Prazo em Dobro). <br>⚠️ Não marque em caso de prazo para pagamento ou desocupar imóvel nem em prazos para o plano ou hospital. </label>
+        <label for="prazoDobro" id="lbl-dobro">
+            Sou assistido pela <strong>Defensoria Pública</strong> (Prazo em Dobro).<br>
+            ⚠️ Não marque em caso de prazo para pagamento, desocupar imóvel ou prazos para plano/hospital.
+        </label>
     </div>
 
-    <button onclick="calcular()">Calcular Prazo Final</button>
+    <!-- Nota sobre feriados municipais no modo advogado -->
+    <div id="nota-feriados-municipais" class="nota-municipal" style="display: none;">
+        ℹ️ <strong>Atenção (Comarcas de PE):</strong> Este calendário contempla todos os feriados nacionais, estaduais e portarias do TJPE (2026/2027). Feriados exclusivamente municipais da comarca (ex: emancipação política ou padroeiro local, como Paulista, Olinda, Caruaru) devem ser verificados localmente.
+    </div>
 
+    <!-- Mensagem de validação -->
+    <div id="msg-erro" class="msg-erro"></div>
+
+    <!-- Botão Principal -->
+    <button type="button" class="btn-principal" onclick="calcular()">Calcular Prazo Final</button>
+
+    <!-- Resultado -->
     <div id="resultado" class="resultado"></div>
 
-    <button id="btnWhats" onclick="copiarEEnviarWhatsApp()" style="margin-top:10px; background-color: #25d366; display:none;">Enviar para WhatsApp</button>
-
- <div id="secao-pos-calculo" style="display: none;">
-    <div class="fluxo-transicao">
-        <p><strong>Próximos passos:</strong> Veja abaixo os documentos e contatos da Defensoria Pública para te ajudar.</p>
-        <div class="linha-decorativa"></div>
+    <!-- Botões de Ação Pós-Cálculo -->
+    <div id="acoes-resultado" class="acoes-resultado">
+        <button type="button" class="btn-acao btn-copiar" id="btnCopiar" onclick="copiarResumo()">📋 Copiar Resumo</button>
+        <button type="button" class="btn-acao btn-whats" onclick="enviarWhatsApp()">📲 Enviar WhatsApp</button>
+        <button type="button" class="btn-acao btn-ics" onclick="baixarICS()">📅 Salvar Agenda (.ics)</button>
     </div>
 
-    <div class="container-botoes-auxiliares">
-        <button class="btn-rosa" onclick="abrirDocumentosDefensoria()">
-            📂 Documentos Necessários
-        </button>
-        
-        <button class="btn-rosa" onclick="abrirContatosDefensoria()">
-            📍 Endereços e Contatos
-        </button>
+    <!-- Próximos Passos (Exclusivo Leigo) -->
+    <div id="secao-pos-calculo" style="display: none;">
+        <div class="fluxo-transicao">
+            <p><strong>Próximos passos:</strong> Veja os documentos e contatos da Defensoria Pública de PE para te ajudar.</p>
+            <div class="linha-decorativa"></div>
+        </div>
+        <div class="container-botoes-auxiliares">
+            <button type="button" class="btn-auxiliar" onclick="abrirDocumentosDefensoria()">📂 Documentos Necessários</button>
+            <button type="button" class="btn-auxiliar" onclick="abrirContatosDefensoria()">📍 Endereços e Contatos</button>
+        </div>
     </div>
-</div>
 
-
- 
-    <div class="aviso">
-        Ferramenta criada para auxiliar na contagem dos prazos judiciais. Não inclui os feriados municipais! <br>
+    <div class="aviso-rodape">
+        Ferramenta educativa e auxiliar para contagem de prazos no TJPE (Calendário Oficial 2026–2027). Não substitui a conferência nos autos.<br>
         🌸 <span class="satisfy">Desenvolvido por Belizza Araújo – Oficiala de Justiça do TJPE</span>
     </div>
 </div>
 
-
 <script>
-const prazos = {
-    civil: {
-        "Defesa inicial no Processo (Contestação) - 15 dias": {dias: 15, tipo: "uteis", base: "Art. 335 do CPC"},
-        "Recurso - Apelação (Reclamar da decisão final do Juiz) - 15 dias": {dias: 15, tipo: "uteis", base: "Art. 1.003, §5º do CPC"},
-        "Embargos de Declaração (Pedir correção de erro no texto) - 5 dias": {dias: 5, tipo: "uteis", base: "Art. 1.023 do CPC"},
-        "Se o prazo conta da Audiência de Conciliação/Mediação - 15 dias": {dias: 15, tipo: "uteis", base: "Art. 335, I do CPC", contaDaAudiencia: true},
-       "Responder à defesa do réu (Réplica) - 15 dias": {dias: 15, tipo: "uteis", base: "Art. 350/351 do CPC"},
-      "Cumprir decisão de Tutela Antecipada (prazo fixado pelo Juiz)": {dias: 5, tipo: "uteis", base: "Art. 536 do CPC"}
-    },
-    juizado: {
-        "Defesa ou pagamento (Juizado Especial) - 15 dias": {dias: 15, tipo: "uteis", base: "Lei 9.099/95"},
-        "Recurso Inominado (Reclamar da sentença) - 10 dias": {dias: 10, tipo: "uteis", base: "Art. 42 da Lei 9.099/95"},
-        "Embargos de Declaração (Dúvida na sentença) - 5 dias": {dias: 5, tipo: "uteis", base: "Art. 49 da Lei 9.099/95"}
-    },
-    familia: {
-        "Defesa em Ação de Alimentos (Para o réu falar sobre o pedido de pensão) - 15 dias": {dias: 15, tipo: "uteis", base: "CPC / Lei 5.478/68"},
-         "Pagar ou justificar (Atraso de Pensão sob pena de Prisão) - 3 dias": {dias: 3, tipo: "uteis", base: "Art. 528 do CPC"},
-      "Falar sobre a justificativa do devedor (Em caso de atraso de Pensão) - 10 dias": {dias: 10, tipo: "uteis", base: "Art. 528, §2º do CPC"},
-       "Defesa em Interdição/Curatela - 15 dias": {dias: 15, tipo: "uteis", base: "Art. 752 do CPC", contaDaAudiencia: true},
-        "Prazo após Audiência de Conciliação/Mediação - 15 dias": {dias: 15, tipo: "uteis", base: "Art. 335, I do CPC", contaDaAudiencia: true},
-      "Defesa inicial no Processo (Contestação) - 15 dias": {dias: 15, tipo: "uteis", base: "Art. 335 do CPC"},
-        "Recurso - Apelação (Reclamar da decisão final do Juiz) - 15 dias": {dias: 15, tipo: "uteis", base: "Art. 1.003, §5º do CPC"},
-    },
-    imobiliario: {
-        "Defesa em despejo (Contestação) - 15 dias": {dias: 15, tipo: "uteis", base: "Lei 8.245/91"},
-        "Desocupação voluntária (Para sair do imóvel) - 30 dias": {dias: 30, tipo: "corridos", base: "Lei do Inquilinato"}
-    },
-  execucoes: {
-        "Pagamento de imposto atrasado (Execução Fiscal) - 5 dias": {dias: 5, tipo: "corridos", base: "Art. 8º da Lei 6.830/80"},
-    "Pagamento de título extrajudicial (Pagar dívida) - 3 dias": {dias: 3, tipo: "uteis", base: "Art. 829 do CPC"},
-        "Reclamar de bloqueio ou penhora de bens - 15 dias": {dias: 15, tipo: "uteis", base: "Art. 525 ou 917 do CPC"},
-        "Defesa inicial (Oposição de Embargos à Execução) - 15 dias": {dias: 15, tipo: "uteis", base: "Art. 915 do CPC"}
-    },
-    despachos: {
-        "Cumprir ordem geral do Juiz (Manifestação e outros) - 5 dias": {dias: 5, tipo: "uteis", base: "Art. 218, §3º do CPC"},
-        "Cumprir ordem específica (Prazo do Juiz) - 10 dias": {dias: 10, tipo: "uteis", base: "Prazo assinalado"},
-        "Cumprir ordem específica (Prazo do Juiz) - 15 dias": {dias: 15, tipo: "uteis", base: "Prazo assinalado"}
-    },
-    urgentes: {
-        "Defesa em Busca e Apreensão (Contestação) - 15 dias": {dias: 15, tipo: "uteis", base: "Dec-Lei 911/69"},
-        "Pagamento para reaver veículo (Purgação da mora) - 5 dias": {dias: 5, tipo: "corridos", base: "Dec-Lei 911/69"}
-    },
-    criminal: {
-        "Resposta à acusação (Defesa em processo criminal) - 10 dias": {dias: 10, tipo: "corridos", base: "Art. 396 do CPP"},
-        "Recurso - Apelação Criminal (Reclamar da decisão final do Juiz) - 5 dias": {dias: 5, tipo: "corridos", base: "Art. 593 do CPP"},
-     "Responder a ordem do Juiz (Oferecer testemunhas ou juntar algo no processo) - 5 dias": {dias: 5, tipo: "corridos", base: "Art. 800, §3º do CPP"}
-    },
-  violencia: {
-        "Defesa em Medida Protetiva (Se no papel diz 5 dias)": {dias: 5, tipo: "uteis", base: "Prazo fixado pelo Juiz (Analogia ao CPC)"},
-        "Defesa em Medida Protetiva (Se no papel diz 10 dias)": {dias: 10, tipo: "corridos", base: "Prazo fixado pelo Juiz (Regra local)"},
- "Recurso - Apelação (Reclamar da decisão final do Juiz) - 5 dias": {dias: 5, tipo: "corridos", base: "Art. 593 do CPP"}
-    },
-    eca: {
-       "Defesa do menor (Por ato infracional - conta da audiência) - 3 dias": {dias: 3, tipo: "corridos", base: "Art. 186, § 1º do ECA", contaDaAudiencia: true},
-       "Defesa dos pais (Para não perder a guarda) - 10 dias": {dias: 10, tipo: "corridos", base: "Art. 158 do ECA"},
-        "Recurso (Reclamar da decisão final sobre o menor ou a guarda) - 10 dias": {dias: 10, tipo: "corridos", base: "Art. 198 do ECA"}
-        },
-saude: {
-    "Prazo para plano ou hospital cumprir Decisão Liminar - 24 horas": {dias: 24, tipo: "horas", base: "Decisão Judicial"},
-    "Prazo para pano ou hospital cumprir Decisão Liminar - 48 horas": {dias: 48, tipo: "horas", base: "Decisão Judicial"},
-    "Manifestar se o remédio/cirurgia foi entregue/realizada - 5 dias": {dias: 5, tipo: "uteis", base: "Art. 218, §3º do CPC"},
-    "Recurso contra negativa de Liminar (Agravo) - 15 dias": {dias: 15, tipo: "uteis", base: "Art. 1.003, §5º do CPC"}
-},
-  omissao: {
-        "O Juiz não escreveu prazo (Prazo geral) - 5 dias": {
-            dias: 5, 
-            tipo: "uteis", 
-            base: "Art. 218, §3º do CPC"},
-     "O Juiz não escreveu prazo em processo criminal (Prazo geral) - 5 dias": {
-            dias: 5, 
-            tipo: "corridos", 
-            base: "Art. 800, §3º do CPP"}
-        }
+// ============================================================================
+// 1. FUNÇÕES DE DATA LOCAL SEGURA (SEM CONVERSÃO UTC / TOISOSTRING)
+// ============================================================================
+function formatarISO(data) {
+    const ano = data.getFullYear();
+    const mes = String(data.getMonth() + 1).padStart(2, '0');
+    const dia = String(data.getDate()).padStart(2, '0');
+    return `${ano}-${mes}-${dia}`;
+}
+
+function criarDataLocal(isoString) {
+    const [ano, mes, dia] = isoString.split('-').map(Number);
+    return new Date(ano, mes - 1, dia, 0, 0, 0, 0);
+}
+
+function formatarDataBR(data) {
+    return data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+
+function formatarDataHoraBR(data) {
+    const d = formatarDataBR(data);
+    const h = String(data.getHours()).padStart(2, '0');
+    const m = String(data.getMinutes()).padStart(2, '0');
+    return `${d} às ${h}:${m}`;
+}
+
+function obterNomeDiaSemana(data) {
+    const dias = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+    return dias[data.getDay()];
+}
+
+// ============================================================================
+// 2. CALENDÁRIO OFICIAL TJPE 2026 E 2027 (ATO Nº 1.502/2026 E COJE)
+// ============================================================================
+const mapaFeriados = {
+    // --- 2026 ---
+    "2026-01-01": "Confraternização Universal",
+    "2026-01-02": "Feriado Judiciário (COJE)",
+    "2026-01-03": "Feriado Judiciário (COJE)",
+    "2026-01-04": "Feriado Judiciário (COJE)",
+    "2026-01-05": "Feriado Judiciário (COJE)",
+    "2026-01-06": "Feriado Judiciário (COJE)",
+    "2026-02-16": "Carnaval",
+    "2026-02-17": "Carnaval",
+    "2026-02-18": "Quarta-feira de Cinzas",
+    "2026-03-06": "Data Magna de Pernambuco",
+    "2026-04-02": "Quinta-feira Santa",
+    "2026-04-03": "Sexta-feira Santa (Paixão de Cristo)",
+    "2026-04-21": "Tiradentes",
+    "2026-05-01": "Dia do Trabalho",
+    "2026-06-04": "Corpus Christi",
+    "2026-06-23": "Recesso Junino TJPE",
+    "2026-06-24": "São João",
+    "2026-06-25": "Recesso Junino TJPE",
+    "2026-06-26": "Recesso Junino TJPE",
+    "2026-06-27": "Recesso Junino TJPE",
+    "2026-06-28": "Recesso Junino TJPE",
+    "2026-06-29": "Recesso Junino TJPE",
+    "2026-06-30": "Recesso Junino TJPE",
+    "2026-07-16": "Nossa Senhora do Carmo",
+    "2026-08-10": "Dia dos Cursos Jurídicos",
+    "2026-09-07": "Independência do Brasil",
+    "2026-10-12": "Nossa Senhora Aparecida",
+    "2026-10-30": "Dia do Servidor Público",
+    "2026-11-02": "Finados",
+    "2026-11-15": "Proclamação da República",
+    "2026-11-20": "Dia da Consciência Negra",
+    "2026-12-08": "Nossa Sra. da Conceição / Dia da Justiça",
+    "2026-12-20": "Recesso Forense TJPE",
+    "2026-12-21": "Recesso Forense TJPE",
+    "2026-12-22": "Recesso Forense TJPE",
+    "2026-12-23": "Recesso Forense TJPE",
+    "2026-12-24": "Recesso Forense TJPE",
+    "2026-12-25": "Natal / Recesso Forense",
+    "2026-12-26": "Recesso Forense TJPE",
+    "2026-12-27": "Recesso Forense TJPE",
+    "2026-12-28": "Recesso Forense TJPE",
+    "2026-12-29": "Recesso Forense TJPE",
+    "2026-12-30": "Recesso Forense TJPE",
+    "2026-12-31": "Recesso Forense TJPE",
+
+    // --- 2027 (Ato nº 1.502/2026 e COJE) ---
+    "2027-01-01": "Confraternização Universal",
+    "2027-01-02": "Feriado Judiciário (COJE)",
+    "2027-01-03": "Feriado Judiciário (COJE)",
+    "2027-01-04": "Feriado Judiciário (COJE)",
+    "2027-01-05": "Feriado Judiciário (COJE)",
+    "2027-01-06": "Feriado Judiciário (COJE)",
+    "2027-02-08": "Carnaval",
+    "2027-02-09": "Carnaval",
+    "2027-02-10": "Quarta-feira de Cinzas",
+    "2027-03-06": "Data Magna de Pernambuco",
+    "2027-03-25": "Quinta-feira Santa",
+    "2027-03-26": "Sexta-feira Santa (Paixão de Cristo)",
+    "2027-03-28": "Páscoa",
+    "2027-04-21": "Tiradentes",
+    "2027-05-01": "Dia do Trabalho",
+    "2027-05-28": "Corpus Christi (transferido de 27/05)",
+    "2027-06-23": "Recesso Junino TJPE (COJE)",
+    "2027-06-24": "São João",
+    "2027-06-25": "Recesso Junino TJPE (COJE)",
+    "2027-06-26": "Recesso Junino TJPE (COJE)",
+    "2027-06-27": "Recesso Junino TJPE (COJE)",
+    "2027-06-28": "Recesso Junino TJPE (COJE)",
+    "2027-06-29": "Recesso Junino TJPE (COJE)",
+    "2027-06-30": "Recesso Junino TJPE (COJE)",
+    "2027-07-16": "Nossa Senhora do Carmo",
+    "2027-08-09": "Dia dos Cursos Jurídicos (antecipado de 11/08)",
+    "2027-09-07": "Independência do Brasil",
+    "2027-10-12": "Nossa Senhora Aparecida",
+    "2027-10-29": "Dia do Servidor Público (transferido de 28/10)",
+    "2027-11-01": "Sem expediente no TJPE (Art. 4º)",
+    "2027-11-02": "Finados",
+    "2027-11-15": "Proclamação da República",
+    "2027-11-20": "Dia Nacional de Zumbi e da Consciência Negra",
+    "2027-12-08": "Nossa Sra. da Conceição / Dia da Justiça",
+    "2027-12-20": "Recesso Forense TJPE (COJE)",
+    "2027-12-21": "Recesso Forense TJPE (COJE)",
+    "2027-12-22": "Recesso Forense TJPE (COJE)",
+    "2027-12-23": "Recesso Forense TJPE (COJE)",
+    "2027-12-24": "Recesso Forense TJPE (COJE)",
+    "2027-12-25": "Natal / Recesso Forense",
+    "2027-12-26": "Recesso Forense TJPE (COJE)",
+    "2027-12-27": "Recesso Forense TJPE (COJE)",
+    "2027-12-28": "Recesso Forense TJPE (COJE)",
+    "2027-12-29": "Recesso Forense TJPE (COJE)",
+    "2027-12-30": "Recesso Forense TJPE (COJE)",
+    "2027-12-31": "Recesso Forense TJPE (COJE)"
 };
 
-const feriados = ["2026-01-01","2026-02-16","2026-02-17","2026-02-18","2026-03-06","2026-04-02","2026-04-03","2026-04-21","2026-05-01","2026-06-22","2026-06-24","2026-07-16","2026-08-10","2026-09-07","2026-10-12","2026-10-30","2026-11-02","2026-11-20","2026-12-08","2026-12-25"];
+function verificarDiaNaoUtil(data) {
+    const iso = formatarISO(data);
+    const diaSemana = data.getDay();
+    if (mapaFeriados[iso]) {
+        return { naoUtil: true, motivo: mapaFeriados[iso] };
+    }
+    if (diaSemana === 0) {
+        return { naoUtil: true, motivo: "Domingo" };
+    }
+    if (diaSemana === 6) {
+        return { naoUtil: true, motivo: "Sábado" };
+    }
+    return { naoUtil: false, motivo: "" };
+}
 
-function emRecesso(dataISO){
-    const d = new Date(dataISO+"T00:00:00");
-    const recessoJunInic = new Date("2026-06-23T00:00:00");
-    const recessoJunFim = new Date("2026-06-30T00:00:00");
-    const recessoAnoInic = new Date("2026-12-20T00:00:00");
-    const recessoAnoFim = new Date("2027-01-06T00:00:00");
-    return (d >= recessoJunInic && d <= recessoJunFim) || (d >= recessoAnoInic && d <= recessoAnoFim);
+function proximoDiaUtil(dataBase) {
+    const d = new Date(dataBase.getTime());
+    while (verificarDiaNaoUtil(d).naoUtil) {
+        d.setDate(d.getDate() + 1);
+    }
+    return d;
 }
-if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js')
-    .then(() => console.log("Simulador pronto para uso offline!"))
-    .catch((err) => console.log("Erro no modo offline:", err));
+
+// Verifica se o intervalo [dataInicio, dataFim] intercepta as Férias dos Advogados (19/12 a 20/01)
+function interceptaFeriasAdvogados(dataInicio, dataFim) {
+    const periodos = [
+        { ini: new Date(2026, 11, 19, 0, 0, 0), fim: new Date(2027, 0, 20, 23, 59, 59) },
+        { ini: new Date(2027, 11, 19, 0, 0, 0), fim: new Date(2028, 0, 20, 23, 59, 59) }
+    ];
+    return periodos.some(p => dataInicio <= p.fim && dataFim >= p.ini);
 }
-// LÓGICA DE TEMA E UI
-function mudarTema(cl) {
-    document.body.className = cl;
+
+// ============================================================================
+// 3. TABELA DE PRAZOS POR CATEGORIA
+// ============================================================================
+const prazos = {
+    civil: {
+        "Defesa inicial no Processo (Contestação) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335 do CPC" },
+        "Intimação apenas para comparecer à Audiência (sem prazo em dias)": { dias: 0, tipo: "audiencia", base: "Art. 334 do CPC" },
+        "Prazo após Audiência de Conciliação/Mediação sem acordo – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335, I do CPC", contaDaAudiencia: true },
+        "Responder à defesa do réu (Réplica) – 15 dias": { dias: 15, tipo: "uteis", base: "Arts. 350/351 do CPC" },
+        "Recurso – Apelação (Reclamar da sentença do Juiz) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 1.003, §5º do CPC" },
+        "Embargos de Declaração (Esclarecer dúvida ou erro na decisão) – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 1.023 do CPC" }
+    },
+    juizado: {
+        "Intimação apenas para comparecer à Audiência (sem prazo em dias)": { dias: 0, tipo: "audiencia", base: "Art. 16 da Lei 9.099/95" },
+        "Defesa ou pagamento (Juizado Especial) – 15 dias": { dias: 15, tipo: "uteis", base: "Lei 9.099/95 / Enunciado FONAJE" },
+        "Recurso Inominado (Reclamar da sentença) – 10 dias": { dias: 10, tipo: "uteis", base: "Art. 42 da Lei 9.099/95" },
+        "Embargos de Declaração (Dúvida na sentença) – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 49 da Lei 9.099/95" }
+    },
+    familia: {
+        "Intimação apenas para comparecer à Audiência (sem prazo em dias)": { dias: 0, tipo: "audiencia", base: "Art. 695 do CPC" },
+        "Pagar ou justificar atraso de Pensão (sob pena de Prisão) – 3 dias": { dias: 3, tipo: "uteis", base: "Art. 528 do CPC" },
+        "Falar sobre a justificativa do devedor (Atraso de Pensão) – 10 dias": { dias: 10, tipo: "uteis", base: "Art. 528, §2º do CPC" },
+        "Defesa em Ação de Alimentos / Guarda / Divórcio – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335 do CPC" },
+        "Prazo após Audiência de Conciliação/Mediação – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335, I do CPC", contaDaAudiencia: true },
+        "Defesa em Interdição / Curatela (após entrevista) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 752 do CPC", contaDaAudiencia: true },
+        "Recurso – Apelação – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 1.003, §5º do CPC" }
+    },
+    imobiliario: {
+        "Defesa em Ação de Despejo (Contestação) – 15 dias": { dias: 15, tipo: "uteis", base: "Lei 8.245/91 (Lei do Inquilinato)" },
+        "Desocupação voluntária (Prazo para sair do imóvel) – 30 dias": { dias: 30, tipo: "corridos", base: "Art. 63 da Lei 8.245/91" },
+        "Desocupação em liminar (Prazo fixado pelo Juiz) – 15 dias": { dias: 15, tipo: "corridos", base: "Art. 59, §1º da Lei 8.245/91" }
+    },
+    execucoes: {
+        "Pagamento de título extrajudicial (Pagar dívida) – 3 dias": { dias: 3, tipo: "uteis", base: "Art. 829 do CPC" },
+        "Pagamento de imposto atrasado (Execução Fiscal) – 5 dias": { dias: 5, tipo: "corridos", base: "Art. 8º da Lei 6.830/80" },
+        "Reclamar de bloqueio de conta ou penhora de bens – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 525 ou Art. 917 do CPC" },
+        "Defesa inicial na Execução (Embargos à Execução) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 915 do CPC" }
+    },
+    urgentes: {
+        "Pagamento integral da dívida para reaver veículo (Purgação da mora) – 5 dias": { dias: 5, tipo: "corridos", base: "Art. 3º, §2º do Dec-Lei 911/69" },
+        "Defesa em Busca e Apreensão (Contestação) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 3º, §3º do Dec-Lei 911/69" }
+    },
+    saude: {
+        "Cumprimento de Liminar por Plano de Saúde ou Hospital – 24 horas": { dias: 24, tipo: "horas", base: "Decisão Judicial Liminar" },
+        "Cumprimento de Liminar por Plano de Saúde ou Hospital – 48 horas": { dias: 48, tipo: "horas", base: "Decisão Judicial Liminar" },
+        "Informar ao Juiz se o remédio/cirurgia foi cumprido – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 218, §3º do CPC" },
+        "Recurso contra negativa de Liminar (Agravo de Instrumento) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 1.003, §5º do CPC" }
+    },
+    violencia: {
+        "Defesa em Medida Protetiva (Se o mandado marcar 5 dias)": { dias: 5, tipo: "uteis", base: "Prazo assinalado pelo Juiz (CPC)" },
+        "Defesa em Medida Protetiva (Se o mandado marcar 10 dias)": { dias: 10, tipo: "corridos", base: "Prazo assinalado pelo Juiz" },
+        "Recurso – Apelação (Lei Maria da Penha / Henry Borel) – 5 dias": { dias: 5, tipo: "corridos", base: "Art. 593 do CPP" }
+    },
+    eca: {
+        "Defesa do adolescente (Ato infracional – conta da audiência) – 3 dias": { dias: 3, tipo: "corridos", base: "Art. 186, §1º do ECA", contaDaAudiencia: true },
+        "Defesa dos pais (Destituição/Suspensão do Poder Familiar) – 10 dias": { dias: 10, tipo: "corridos", base: "Art. 158 do ECA" },
+        "Recurso (Apelação no ECA) – 10 dias": { dias: 10, tipo: "corridos", base: "Art. 198, II do ECA" }
+    },
+    criminal: {
+        "Resposta à Acusação (Defesa inicial criminal) – 10 dias": { dias: 10, tipo: "corridos", base: "Art. 396 do CPP" },
+        "Recurso – Apelação Criminal – 5 dias": { dias: 5, tipo: "corridos", base: "Art. 593 do CPP" },
+        "Manifestação geral / Juntada de documentos ou rol – 5 dias": { dias: 5, tipo: "corridos", base: "Art. 800, §3º do CPP" }
+    },
+    despachos: {
+        "Cumprir ordem geral do Juiz (Manifestação simples) – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 218, §3º do CPC" },
+        "Cumprir ordem específica (Prazo assinalado) – 10 dias": { dias: 10, tipo: "uteis", base: "Prazo assinalado pelo Juiz" },
+        "Cumprir ordem específica (Prazo assinalado) – 15 dias": { dias: 15, tipo: "uteis", base: "Prazo assinalado pelo Juiz" }
+    },
+    omissao: {
+        "Sem prazo no mandado (Processo Não Criminal) – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 218, §3º do CPC" },
+        "Sem prazo no mandado (Processo Criminal) – 5 dias": { dias: 5, tipo: "corridos", base: "Art. 800, §3º do CPP" }
+    }
+};
+
+// ============================================================================
+// 4. ESTADO GLOBAL E INICIALIZAÇÃO (PERSISTÊNCIA LOCALSTORAGE)
+// ============================================================================
+let perfilAtual = localStorage.getItem('tjpe_perfil') || 'leigo';
+let ultimoCalculo = null;
+
+window.addEventListener('DOMContentLoaded', () => {
+    const temaSalvo = localStorage.getItem('tjpe_tema') || '';
+    mudarTema(temaSalvo, false);
+    mudarPerfil(perfilAtual, false);
+});
+
+function mudarTema(classeTema, salvar = true) {
+    document.body.className = classeTema;
     const meta = document.querySelector("meta[name=theme-color]");
-    if(cl === 'tema-azul') meta.setAttribute("content", "#4a7c9d");
-    else if(cl === 'tema-cinza') meta.setAttribute("content", "#6c757d");
+    if (classeTema === 'tema-azul') meta.setAttribute("content", "#4a7c9d");
+    else if (classeTema === 'tema-cinza') meta.setAttribute("content", "#6c757d");
     else meta.setAttribute("content", "#b76e79");
+
+    if (salvar) {
+        try { localStorage.setItem('tjpe_tema', classeTema); } catch (e) {}
+    }
 }
 
-  function carregarSubcategorias() {
+function mudarPerfil(perfil, salvar = true) {
+    perfilAtual = perfil;
+    if (salvar) {
+        try { localStorage.setItem('tjpe_perfil', perfil); } catch (e) {}
+    }
+
+    document.getElementById("btnPerfilLeigo").classList.toggle("ativo", perfil === 'leigo');
+    document.getElementById("btnPerfilAdv").classList.toggle("ativo", perfil === 'advogado');
+
+    const isLeigo = (perfil === 'leigo');
+    document.getElementById("instrucao-leigo").style.display = isLeigo ? "block" : "none";
+    document.getElementById("modo-advogado-opcoes").style.display = isLeigo ? "none" : "block";
+    document.getElementById("nota-feriados-municipais").style.display = isLeigo ? "none" : "block";
+
+    if (isLeigo) {
+        document.getElementById("bloco-tabela").style.display = "block";
+        document.getElementById("bloco-livre").style.display = "none";
+        document.getElementById("lbl-dobro").innerHTML = "Sou assistido pela <strong>Defensoria Pública</strong> (Prazo em Dobro).<br>⚠️ Não marque em caso de prazo para pagamento, desocupar imóvel ou prazos para plano/hospital.";
+    } else {
+        alternarModoAdv();
+        document.getElementById("lbl-dobro").innerHTML = "Aplicar <strong>Prazo em Dobro</strong> (Art. 229 CPC – Litisconsortes com procuradores distintos / Defensoria Pública / Fazenda Pública / Ministério Público).";
+        document.getElementById("secao-pos-calculo").style.display = "none";
+    }
+
+    atualizarLabelData();
+    limparSaida();
+}
+
+function alternarModoAdv() {
+    const modo = document.getElementById("tipoCalculoAdv").value;
+    document.getElementById("bloco-tabela").style.display = (modo === "tabela") ? "block" : "none";
+    document.getElementById("bloco-livre").style.display = (modo === "livre") ? "block" : "none";
+    verificarTipoInputData();
+    atualizarLabelData();
+}
+
+function atualizarLabelData() {
+    const infoAtual = obterInfoAtoSelecionado();
+    const isHoras = infoAtual && infoAtual.tipo === "horas";
+    const isAudiencia = infoAtual && infoAtual.tipo === "audiencia";
+
+    const lbl = document.getElementById("lbl-data");
+    if (isHoras) {
+        lbl.innerText = "Data e hora exata em que o mandado foi recebido/intimado:";
+        return;
+    }
+    if (isAudiencia) {
+        lbl.innerText = "Data da Audiência marcada no papel (opcional):";
+        return;
+    }
+
+    if (perfilAtual === 'leigo') {
+        lbl.innerText = "Data que recebeu o papel (ou data da audiência):";
+    } else {
+        const marco = document.getElementById("marcoInicialAdv").value;
+        lbl.innerText = (marco === 'dje')
+            ? "Data da Disponibilização no DJe (será somado +1 dia útil para publicação):"
+            : "Data da Juntada do mandado, intimação eletrônica PJe ou audiência:";
+    }
+}
+
+function carregarSubcategorias() {
     const cat = document.getElementById("categoria").value;
     const ato = document.getElementById("ato");
-    
-    // Limpa as opções atuais
-    ato.innerHTML = '<option value="">Selecione o documento...</option>';
-if (cat !== "" && prazos[cat]) {
-        // Percorre as chaves do objeto para a categoria selecionada
+    ato.innerHTML = '<option value="">Selecione o documento ou prazo...</option>';
+
+    if (cat && prazos[cat]) {
         for (let item in prazos[cat]) {
             let opt = document.createElement("option");
             opt.value = item;
@@ -350,247 +1021,618 @@ if (cat !== "" && prazos[cat]) {
             ato.appendChild(opt);
         }
     } else {
-        let opt = document.createElement("option");
-        opt.value = "";
-        opt.text = "Selecione a área primeiro";
-        ato.appendChild(opt);
+        ato.innerHTML = '<option value="">Selecione a área primeiro</option>';
     }
+    verificarTipoInputData();
+    atualizarLabelData();
 }
-let textoWhatsParaEnviar = "";
-  
-function calcular() {
+
+function obterInfoAtoSelecionado() {
+    if (perfilAtual === 'advogado' && document.getElementById("tipoCalculoAdv").value === "livre") {
+        return null;
+    }
     const cat = document.getElementById("categoria").value;
     const atoSel = document.getElementById("ato").value;
-    const dataInicInput = document.getElementById("data").value;
+    if (cat && atoSel && prazos[cat] && prazos[cat][atoSel]) {
+        return prazos[cat][atoSel];
+    }
+    return null;
+}
+
+function verificarTipoInputData() {
+    const info = obterInfoAtoSelecionado();
+    const inputDate = document.getElementById("data");
+    const inputDateTime = document.getElementById("dataHora");
+    const boxDobro = document.getElementById("box-dobro");
+
+    if (info && info.tipo === "horas") {
+        inputDate.style.display = "none";
+        inputDateTime.style.display = "block";
+        boxDobro.style.display = "none";
+    } else if (info && info.tipo === "audiencia") {
+        inputDate.style.display = "block";
+        inputDateTime.style.display = "none";
+        boxDobro.style.display = "none";
+    } else {
+        inputDate.style.display = "block";
+        inputDateTime.style.display = "none";
+        boxDobro.style.display = "flex";
+    }
+    atualizarLabelData();
+}
+
+function limparSaida() {
+    document.getElementById("resultado").style.display = "none";
+    document.getElementById("acoes-resultado").style.display = "none";
+    document.getElementById("secao-pos-calculo").style.display = "none";
+    document.getElementById("msg-erro").style.display = "none";
+    document.getElementById("aviso-ajuste-data").style.display = "none";
+}
+
+function exibirErro(texto) {
+    const el = document.getElementById("msg-erro");
+    el.innerText = "⚠️ " + texto;
+    el.style.display = "block";
+}
+
+// ============================================================================
+// 5. AJUSTE AUTOMÁTICO AO SELECIONAR DATA NÃO ÚTIL
+// ============================================================================
+document.getElementById('data').addEventListener('change', function() {
+    const avisoDiv = document.getElementById("aviso-ajuste-data");
+    avisoDiv.style.display = "none";
+    if (!this.value) return;
+
+    const info = obterInfoAtoSelecionado();
+    if (info && (info.tipo === "horas" || info.tipo === "audiencia")) return;
+
+    const dataOriginal = criarDataLocal(this.value);
+    const check = verificarDiaNaoUtil(dataOriginal);
+
+    if (check.naoUtil) {
+        const dataAjustada = proximoDiaUtil(dataOriginal);
+        this.value = formatarISO(dataAjustada);
+        avisoDiv.innerHTML = `📌 <strong>Ajuste Automático (Art. 224, §2º CPC):</strong> A data informada (${formatarDataBR(dataOriginal)}) caiu em <strong>${check.motivo}</strong>. Como o termo inicial não ocorre em dia não útil, a data de referência foi ajustada para <strong>${formatarDataBR(dataAjustada)}</strong>.`;
+        avisoDiv.style.display = "block";
+    }
+});
+
+// ============================================================================
+// 6. MOTOR DE CÁLCULO PRINCIPAL
+// ============================================================================
+function calcular() {
+    limparSaida();
+
+    const modoAdv = (perfilAtual === 'advogado') ? document.getElementById("tipoCalculoAdv").value : "tabela";
+    const marcoAdv = (perfilAtual === 'advogado') ? document.getElementById("marcoInicialAdv").value : "juntada";
     const isDobro = document.getElementById("prazoDobro").checked;
 
-    if (!cat || !atoSel || !dataInicInput) {
-        alert("Preencha todos os campos.");
+    let info = null;
+    let cat = "";
+    let catTexto = "";
+    let atoSel = "";
+
+    if (modoAdv === "livre") {
+        const diasInformados = parseInt(document.getElementById("diasLivre").value, 10);
+        const tipoInformado = document.getElementById("tipoDiasLivre").value;
+        if (!diasInformados || diasInformados <= 0) {
+            exibirErro("Informe uma quantidade válida de dias (mínimo 1).");
+            return;
+        }
+        info = { dias: diasInformados, tipo: tipoInformado, base: "Contagem personalizada" };
+        catTexto = "Contagem Rápida";
+        atoSel = `Prazo de ${diasInformados} dias ${tipoInformado === 'uteis' ? 'úteis' : 'corridos'}`;
+    } else {
+        cat = document.getElementById("categoria").value;
+        atoSel = document.getElementById("ato").value;
+        if (!cat || !atoSel) {
+            exibirErro("Por favor, selecione a área do processo e o tipo de documento.");
+            return;
+        }
+        const selectCat = document.getElementById("categoria");
+        catTexto = selectCat.options[selectCat.selectedIndex].text;
+        info = prazos[cat][atoSel];
+    }
+
+    // --- CASO ESPECIAL 1: INTIMAÇÃO APENAS PARA AUDIÊNCIA ---
+    if (info.tipo === "audiencia") {
+        const dataAudVal = document.getElementById("data").value;
+        const dataAud = dataAudVal ? criarDataLocal(dataAudVal) : null;
+        renderizarResultadoAudiencia(catTexto, atoSel, info, dataAud);
         return;
     }
 
-    const info = prazos[cat][atoSel];
-    let qtdDias = isDobro ? info.dias * 2 : info.dias;
-   // NOVO: Define se a palavra usada será "dias" ou "horas"
-    let unidadeTempo = (info.tipo === "horas") ? "horas" : "dias";
-    let dataFinal = new Date(dataInicInput + "T00:00:00");
-    let houveProrrogacaoVencimento = false;
-    let avisoHoras = "";
-
-    // 1. Lógica de Contagem
+    // --- CASO ESPECIAL 2: PRAZO EM HORAS (SAÚDE 24H / 48H) ---
     if (info.tipo === "horas") {
-        // Prazos em horas são contínuos (não param em fins de semana/feriados)
-        dataFinal.setHours(dataFinal.getHours() + info.dias);
-        
-        avisoHoras = `
-            <div style="background-color: #fff3cd; color: #856404; padding: 12px; border-radius: 8px; border: 1px solid #ffeeba; margin: 10px 0; font-size: 0.9em; text-align: left;">
-                ⏰ <strong>Atenção ao Horário:</strong><br>
-                Este prazo é contado em horas. O prazo termina <strong>exatamente no mesmo horário</strong> em que o documento foi entregue.
-                <br><small>Ex: Se recebeu às 14h, vence às 14h de ${dataFinal.toLocaleDateString('pt-BR')}.</small>
-            </div>`;
-    } else if (info.tipo === "uteis") {
+        const dtVal = document.getElementById("dataHora").value;
+        if (!dtVal) {
+            exibirErro("Informe a data e a hora exata em que o mandado foi recebido.");
+            return;
+        }
+        const [parteData, parteHora] = dtVal.split('T');
+        const [ano, mes, dia] = parteData.split('-').map(Number);
+        const [hora, min] = parteHora.split(':').map(Number);
+        const dataInicioHora = new Date(ano, mes - 1, dia, hora, min, 0, 0);
+        const dataFinalHora = new Date(dataInicioHora.getTime() + info.dias * 60 * 60 * 1000);
+
+        renderizarResultadoHoras(catTexto, atoSel, info, dataInicioHora, dataFinalHora);
+        return;
+    }
+
+    // --- CASO PADRÃO: DIAS ÚTEIS OU CORRIDOS ---
+    const dataInputVal = document.getElementById("data").value;
+    if (!dataInputVal) {
+        exibirErro("Informe a data inicial para realizar o cálculo.");
+        return;
+    }
+
+    let dataDisponibilizacao = criarDataLocal(dataInputVal);
+    let dataTermoInicial = new Date(dataDisponibilizacao.getTime());
+    let memoria = [];
+
+    // Regra DJe (Advogado): Disponibilização -> Publicação (+1 dia útil) -> Início da contagem (+1 dia útil)
+    if (perfilAtual === 'advogado' && marcoAdv === 'dje') {
+        memoria.push({
+            data: formatarDataBR(dataDisponibilizacao),
+            semana: obterNomeDiaSemana(dataDisponibilizacao),
+            status: "Disponibilização DJe",
+            classe: "badge-inicio"
+        });
+        let pub = new Date(dataDisponibilizacao.getTime());
+        pub.setDate(pub.getDate() + 1);
+        pub = proximoDiaUtil(pub);
+        dataTermoInicial = new Date(pub.getTime());
+        memoria.push({
+            data: formatarDataBR(dataTermoInicial),
+            semana: obterNomeDiaSemana(dataTermoInicial),
+            status: "Publicação (Excluído)",
+            classe: "badge-inicio"
+        });
+    } else {
+        memoria.push({
+            data: formatarDataBR(dataTermoInicial),
+            semana: obterNomeDiaSemana(dataTermoInicial),
+            status: "Termo Inicial (Excluído)",
+            classe: "badge-inicio"
+        });
+    }
+
+    const qtdDias = isDobro ? info.dias * 2 : info.dias;
+    let cursor = new Date(dataTermoInicial.getTime());
+    let dataDia1 = null;
+
+    if (info.tipo === "uteis") {
         let cont = 0;
         while (cont < qtdDias) {
-            dataFinal.setDate(dataFinal.getDate() + 1);
-            let iso = dataFinal.toISOString().split('T')[0];
-            if (dataFinal.getDay() !== 0 && dataFinal.getDay() !== 6 && !feriados.includes(iso) && !emRecesso(iso)) {
+            cursor.setDate(cursor.getDate() + 1);
+            const check = verificarDiaNaoUtil(cursor);
+            if (check.naoUtil) {
+                memoria.push({
+                    data: formatarDataBR(cursor),
+                    semana: obterNomeDiaSemana(cursor),
+                    status: `Pulado (${check.motivo})`,
+                    classe: "badge-pulado"
+                });
+            } else {
                 cont++;
+                if (cont === 1) dataDia1 = new Date(cursor.getTime());
+                const isUltimo = (cont === qtdDias);
+                memoria.push({
+                    data: formatarDataBR(cursor),
+                    semana: obterNomeDiaSemana(cursor),
+                    status: isUltimo ? `Dia ${cont} (Vencimento)` : `Dia ${cont}`,
+                    classe: isUltimo ? "badge-final" : "badge-contado"
+                });
             }
         }
     } else {
-        dataFinal.setDate(dataFinal.getDate() + qtdDias);
-    }
-
-    // 2. Checagem de Prorrogação (apenas para dias úteis/corridos)
-    if (info.tipo !== "horas") {
-        let isoFinal = dataFinal.toISOString().split('T')[0];
-        while (dataFinal.getDay() === 0 || dataFinal.getDay() === 6 || feriados.includes(isoFinal) || emRecesso(isoFinal)) {
-            dataFinal.setDate(dataFinal.getDate() + 1);
-            isoFinal = dataFinal.toISOString().split('T')[0];
-            houveProrrogacaoVencimento = true;
+        // Dias corridos
+        for (let i = 1; i <= qtdDias; i++) {
+            cursor.setDate(cursor.getDate() + 1);
+            if (i === 1) dataDia1 = new Date(cursor.getTime());
+            const check = verificarDiaNaoUtil(cursor);
+            const isUltimo = (i === qtdDias);
+            memoria.push({
+                data: formatarDataBR(cursor),
+                semana: obterNomeDiaSemana(cursor),
+                status: isUltimo
+                    ? `Dia ${i} (Termo Final${check.naoUtil ? ' – ' + check.motivo : ''})`
+                    : `Dia ${i}${check.naoUtil ? ' (' + check.motivo + ')' : ''}`,
+                classe: isUltimo && !check.naoUtil ? "badge-final" : "badge-contado"
+            });
         }
     }
 
-    // 3. Status de Vencimento e Cores
-    const resDiv = document.getElementById("resultado");
-    const hoje = new Date(); 
-    hoje.setHours(0,0,0,0);
-    const vencido = dataFinal < hoje;
-    const diffTime = Math.ceil((dataFinal - hoje) / (1000 * 60 * 60 * 24));
-
-    let corDestaque = "var(--color-primary)";
-    let iconeStatus = "📅";
-
-    if (vencido) {
-        corDestaque = "#d9534f"; // Vermelho
-        iconeStatus = "⛔";
-    } else if (diffTime <= 3) {
-        corDestaque = "#f0ad4e"; // Laranja
-        iconeStatus = "⚠️";
+    // Prorrogação se o vencimento cair em dia não útil (Art. 224, §1º CPC / Art. 798, §3º CPP)
+    let houveProrrogacao = false;
+    while (verificarDiaNaoUtil(cursor).naoUtil) {
+        const motivo = verificarDiaNaoUtil(cursor).motivo;
+        cursor.setDate(cursor.getDate() + 1);
+        houveProrrogacao = true;
+        const aindaNaoUtil = verificarDiaNaoUtil(cursor).naoUtil;
+        memoria.push({
+            data: formatarDataBR(cursor),
+            semana: obterNomeDiaSemana(cursor),
+            status: aindaNaoUtil
+                ? `Prorrogando (${verificarDiaNaoUtil(cursor).motivo})`
+                : `Prorrogado – Vencimento Final`,
+            classe: aindaNaoUtil ? "badge-pulado" : "badge-final"
+        });
     }
 
-    // 4. Montagem do HTML
+    const dataFinal = new Date(cursor.getTime());
+    const passaFeriasAdv = interceptaFeriasAdvogados(dataDisponibilizacao, dataFinal);
+
+    renderizarResultadoDias({
+        cat,
+        catTexto,
+        atoSel,
+        info,
+        qtdDias,
+        isDobro,
+        dataDisponibilizacao,
+        dataTermoInicial,
+        dataDia1,
+        dataFinal,
+        houveProrrogacao,
+        passaFeriasAdv,
+        memoria,
+        marcoAdv
+    });
+}
+
+// ============================================================================
+// 7. RENDERIZAÇÃO DOS RESULTADOS E GERADORES DE EXPORTAÇÃO
+// ============================================================================
+function renderizarResultadoAudiencia(catTexto, atoSel, info, dataAud) {
+    const resDiv = document.getElementById("resultado");
     resDiv.style.display = "block";
-    document.getElementById("btnWhats").style.display = "block";
+
+    const textoDataAud = dataAud ? `<strong>${formatarDataBR(dataAud)} (${obterNomeDiaSemana(dataAud)})</strong>` : "a data marcada no mandado";
 
     resDiv.innerHTML = `
-        <div style="border: 2px solid ${corDestaque}; padding: 15px; border-radius: 12px; background: white; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
-            <p style="font-size: 1.2em; color: ${corDestaque}; margin: 0; font-weight: bold; text-align: center;">
-                ${iconeStatus} Prazo Final: ${dataFinal.toLocaleDateString('pt-BR')}
+        <div class="card-vencimento" style="border-color: var(--color-primary);">
+            <p style="font-size: 1.15rem; color: var(--color-primary); margin: 0; font-weight: 700;">
+                🗓️ Comparecimento em Audiência
             </p>
-            <p style="text-align: center; margin: 10px 0 0 0; font-size: 0.95em; color: #555;">
-                ${vencido ? `<strong style="color: ${corDestaque};">Este prazo já venceu!</strong>` : `Faltam <strong>${diffTime}</strong> dias para o vencimento.`}
+            <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: #555;">
+                Data marcada: ${textoDataAud}
             </p>
         </div>
 
-        ${vencido ? `
-            <div style="margin-top: 10px; padding: 12px; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; border-radius: 8px; font-size: 0.85em; text-align: left;">
-                ⚠️ <strong>Prazo Vencido?</strong> Não se desespere! Procure a Defensoria Pública ou um advogado hoje mesmo para ver se você ainda pode se justificar.
-            </div>` : ''}
-
-        ${avisoHoras}
-
-        ${info.contaDaAudiencia ? '<p style="font-size: 0.9em; color: #666;">⚖️ Contagem a partir da audiência.</p>' : ''}
-        ${isDobro ? '<p style="font-size: 0.9em; color: var(--color-primary);">💙 Prazo em dobro (Defensoria Pública).</p>' : ''}
-
-        ${houveProrrogacaoVencimento ? `
-            <div style="border: 1px solid #d88fa0; background-color: #fff5f7; padding: 10px; border-radius: 8px; margin: 10px 0; font-size: 0.85em; color: #7a4a52;">
-                <strong>📢 Nota de Prorrogação:</strong> O prazo final caiu em fim de semana ou feriado, por isso foi estendido para o próximo dia útil.
-            </div>` : ''}
-
-${info.tipo !== "horas" ? `
-        <div style="background: #ffffff; padding: 12px; border-radius: 8px; margin: 15px 0; font-size: 0.85em; color: #666; border: 1px solid #f2d7dc;">
-            <span class="satisfy" style="font-size: 1.2em; color: var(--color-primary);">Dica da Oficiala:</span><br>
-            Este prazo é contado em <strong>dias ${info.tipo === 'uteis' ? 'úteis' : 'corridos'}</strong>. Confirme a data final sempre com Advogado(a), Defensoria Pública e Assistência Judiciária do Município.
+        <div class="alerta-box alerta-amarelo">
+            ⚠️ <strong>Não espere passar dias!</strong><br>
+            Este documento não dá um prazo em dias para você esperar em casa. Você deve <strong>comparecer pessoalmente</strong> (ou pelo link virtual indicado no papel) no dia e horário da audiência, acompanhado de advogado(a) ou Defensor(a) Público(a).<br>
+            <small>No Juizado Especial e na Família, a defesa geralmente é apresentada até ou durante a própria audiência.</small>
         </div>
-        ` : ""}
 
-        <p style="margin-top:10px; font-size:0.75em; color:#999; text-align: center;">
-            Fundamento: ${info.base} | Contagem: ${qtdDias} ${unidadeTempo}.
+        <p style="margin: 10px 0 0 0; font-size: 0.78rem; color: #777; text-align: center;">
+            <strong>Base Legal:</strong> ${info.base}
         </p>
     `;
 
-// INSERIR ESTA LINHA PARA DEFINIR O TEXTO DA CATEGORIA
-    const selectCat = document.getElementById("categoria");
-    const catTexto = selectCat.options[selectCat.selectedIndex].text;
+    const resumo = `📌 *Simulador de Prazos - TJPE*\n` +
+        `────────────────────\n` +
+        `🗓️ *AUDIÊNCIA DESIGNADA:* ${dataAud ? formatarDataBR(dataAud) : 'Conforme mandado'}\n` +
+        `*Área:* ${catTexto}\n` +
+        `*Ato:* ${atoSel}\n` +
+        `⚠️ *Orientação:* Não há prazo em dias para aguardar. Compareça no dia e hora marcados com advogado ou Defensoria Pública.\n` +
+        `_Simulador por Belizza Araújo - Oficiala de Justiça do TJPE_`;
 
-// MONTAGEM DO TEXTO BASE PARA WHATSAPP
-    textoWhatsParaEnviar = `📌 *Simulador de Prazos - TJPE*%0A` +
-        `​────────────────────%0A` +
-         `🗓 *PRAZO FINAL:* ${dataFinal.toLocaleDateString('pt-BR')}%0A` +
- `*Área:* ${catTexto}%0A` +
-      `*Documento:* ${atoSel}%0A` +
-
-        `*Contagem:* ${qtdDias} ${unidadeTempo} ${info.tipo === 'uteis' ? 'úteis' : (info.tipo === 'horas' ? '' : 'corridos')}%0A` +
-        `${isDobro ? '*Obs:* Prazo em dobro (Defensoria)%0A' : ''}` +
-        `${houveProrrogacaoVencimento ? '*Nota:* Prorrogado p/ próximo dia útil.%0A' : ''}`;
-  if (vencido) {
-    textoWhatsParaEnviar += `%0A%0A⚠️ *Atenção:* Este prazo já passou. Procure um advogado, Defensoria Pública ou Assistência Judiciária do Município urgentemente!`;
-}
-// ADICIONE ISTO AQUI:
-    if (cat === "violencia") {
-        resDiv.innerHTML += `
-            <div style="margin-top: 15px; padding: 10px; background: #fff3cd; color: #856404; border: 1px solid #ffeeba; border-radius: 8px; font-size: 0.85em; text-align: left;">
-                ⚠️ <strong>Atenção:</strong> O prazo na Medida Protetiva é definido pelo Juiz. 
-                Sempre confira o que está escrito no seu mandado. Se não houver prazo escrito, 
-                use a opção de 5 dias por segurança.
-            </div>
-        `;
-   textoWhatsParaEnviar += `%0A⚠️ *Atenção:* O prazo na Medida Protetiva é definido pelo Juiz. Confira sempre o seu mandado.`;
-    }
-// ADICIONE ESTE NOVO BLOCO AQUI ABAIXO:
-    if (cat === "omissao") {
-        resDiv.innerHTML += `
-            <div style="margin-top: 15px; padding: 10px; background: #eaf1f6; color: #3b5a70; border: 1px solid #7da6c2; border-radius: 8px; font-size: 0.85em; text-align: left;">
-                ℹ️ <strong>O Juiz não marcou prazo?</strong> Quando o mandado não diz o tempo, a lei (Art. 218, §3º do CPC) define que o prazo é de <strong>5 dias úteis</strong>.
-            </div>
-        `;
-   textoWhatsParaEnviar += `%0Aℹ️ *Nota:* Como não havia prazo no mandado, aplicou-se o Art. 218, §3º do CPC (5 dias úteis).`;
-    }
-
-// AVISO DO PERÍODO DE SUSPENSÃO DOS ADVOGADOS (Cai ou Inicia entre 20 de Dezembro e 20 de Janeiro)
-const mesInicial = new Date(dataInicInput + "T00:00:00").getMonth();
-const diaInicial = new Date(dataInicInput + "T00:00:00").getDate();
-const mesFinal = dataFinal.getMonth();
-const diaFinal = dataFinal.getDate();
-
-// Verifica se o início OU o fim do prazo estão no miolo de suspensão (Dezembro >= 20 ou Janeiro <= 20)
-const inicioNoRecesso = (mesInicial === 11 && diaInicial >= 20) || (mesInicial === 0 && diaInicial <= 20);
-const fimNoRecesso = (mesFinal === 11 && diaFinal >= 20) || (mesFinal === 0 && diaFinal <= 20);
-
-if ((inicioNoRecesso || fimNoRecesso) && cat !== "saude") {
-    resDiv.innerHTML += `
-        <div style="background-color: #fff3cd; color: #856404; padding: 12px; border-radius: 8px; border: 1px solid #ffeeba; margin-top: 15px; font-size: 0.85em; text-align: left;">
-            ⚖️ <strong>Nota sobre o Fim de Ano (20/12 a 20/01):</strong> Este prazo coincide com o período em que os prazos processuais ficam suspensos. Porém, <strong>não espere o recesso acabar!</strong> Procure a Defensoria Pública ou seu advogado imediatamente para que eles tenham tempo de analisar o seu caso com calma.
-        </div>
-    `;
-    textoWhatsParaEnviar += `%0A⚖️ *Nota:* Este prazo coincide com a suspensão de prazos de fim de ano para os advogados (20/12 a 20/01). Não espere acabar, procure ajuda logo!`;
-}
-  
-  // FINALIZAÇÃO DO TEXTO DO WHATSAPP COM ASSINATURA
-    textoWhatsParaEnviar += `%0A────────────────────%0A` +
-        `💡 *Dica da Oficiala:* Sempre que receber um papel da justiça, procure um advogado ou a Defensoria Pública! Leve o mandado (pode ser no celular) e seus documentos e confirme seu prazo com eles.%0A%0A` +
-       `_Simulador por Belizza Araújo - Oficiala de Justiça do TJPE_%0A%0A` +
-          `Baixe ou simule on-line: http://belgleiner.github.io/calculadorajuridica/`;
-  
-// ... final da função calcular() ...
-  
-    // MOSTRAR OS BOTÕES DE APOIO
-    document.getElementById("btnWhats").style.display = "block";
-    document.getElementById("secao-pos-calculo").style.display = "block"; // Mostra o divisor e os botões
-  
-} // <--- Fechamento da função calcular
-
-// REMOVA a função calcularPrazo() que estava solta lá embaixo, para não dar conflito.
-
-function copiarEEnviarWhatsApp() {
-    if (textoWhatsParaEnviar !== "") {
-        // Criamos o texto adicional com as informações da Defensoria
-        // %0A serve para "pular linha" no WhatsApp
-        let infoDefensoria = `%0A​────────────────────%0A📍 *INFORMAÇÕES DA DEFENSORIA:*%0A` +
-            `- Endereços: https://www.defensoria.pe.def.br/enderecos/capital/%0A` +
-            `- Documentos: https://www.defensoria.pe.def.br/documentacao_necessaria/%0A%0A`;
-
-        // Unimos o cálculo com as informações da Defensoria
-        let mensagemCompleta = textoWhatsParaEnviar + infoDefensoria;
-
-        window.open("https://api.whatsapp.com/send?text=" + mensagemCompleta, '_blank');
-    } else {
-        alert("Primeiro calcule o prazo!");
-    }
-}
-
-document.getElementById('data').addEventListener('change', function() {
-    if(!this.value) return; // Se estiver vazio, não faz nada
-
-    if (cat === "saude") return;
-
-
-    let dataSelecionada = new Date(this.value + "T00:00:00");
-    let mudou = false;
-
-    // Função interna que checa se o dia é "ruim" para começar a contagem
-    const dataInvalida = (data) => {
-        let iso = data.toISOString().split('T')[0];
-        return data.getDay() === 0 || data.getDay() === 6 || feriados.includes(iso) || emRecesso(iso);
+    ultimoCalculo = {
+        titulo: `Audiência TJPE - ${catTexto}`,
+        descricao: resumo.replace(/\*/g, ''),
+        dataEvento: dataAud || new Date(),
+        resumoTexto: resumo
     };
 
-    // Enquanto for fim de semana ou feriado, pula 1 dia para frente
-    while (dataInvalida(dataSelecionada)) {
-        dataSelecionada.setDate(dataSelecionada.getDate() + 1);
-        mudou = true;
+    document.getElementById("acoes-resultado").style.display = "grid";
+    document.getElementById("secao-pos-calculo").style.display = (perfilAtual === 'leigo') ? "block" : "none";
+}
+
+function renderizarResultadoHoras(catTexto, atoSel, info, dataInicioHora, dataFinalHora) {
+    const resDiv = document.getElementById("resultado");
+    resDiv.style.display = "block";
+
+    const agora = new Date();
+    const vencido = dataFinalHora < agora;
+    const cor = vencido ? "#d9534f" : "var(--color-primary)";
+
+    resDiv.innerHTML = `
+        <div class="card-vencimento" style="border-color: ${cor};">
+            <p style="font-size: 1.15rem; color: ${cor}; margin: 0; font-weight: 700;">
+                ⏰ Vencimento Exato: ${formatarDataHoraBR(dataFinalHora)}
+            </p>
+            <p style="margin: 8px 0 0 0; font-size: 0.9rem; color: #555;">
+                Recebido em: <strong>${formatarDataHoraBR(dataInicioHora)}</strong> (${info.dias} horas contínuas)
+            </p>
+        </div>
+
+        <div class="alerta-box alerta-amarelo">
+            🚨 <strong>Contagem Hora a Hora:</strong><br>
+            Prazos urgentes de Saúde (${info.dias}h) correm de forma contínua, inclusive em finais de semana, feriados e recesso forense. Caso o plano ou hospital não cumpra até <strong>${formatarDataHoraBR(dataFinalHora)}</strong>, informe imediatamente ao advogado ou à Defensoria Pública para pedir multa ou bloqueio judicial.
+        </div>
+
+        <p style="margin: 10px 0 0 0; font-size: 0.78rem; color: #777; text-align: center;">
+            <strong>Base Legal:</strong> ${info.base}
+        </p>
+    `;
+
+    const resumo = `📌 *Simulador de Prazos - TJPE (Urgência Saúde)*\n` +
+        `────────────────────\n` +
+        `⏰ *VENCIMENTO EXATO:* ${formatarDataHoraBR(dataFinalHora)}\n` +
+        `*Recebimento:* ${formatarDataHoraBR(dataInicioHora)}\n` +
+        `*Prazo:* ${info.dias} horas contínuas\n` +
+        `_Simulador por Belizza Araújo - Oficiala de Justiça do TJPE_`;
+
+    ultimoCalculo = {
+        titulo: `Prazo Urgente Saúde (${info.dias}h) - TJPE`,
+        descricao: resumo.replace(/\*/g, ''),
+        dataEvento: dataFinalHora,
+        resumoTexto: resumo
+    };
+
+    document.getElementById("acoes-resultado").style.display = "grid";
+    document.getElementById("secao-pos-calculo").style.display = (perfilAtual === 'leigo') ? "block" : "none";
+}
+
+function renderizarResultadoDias(dados) {
+    const resDiv = document.getElementById("resultado");
+    resDiv.style.display = "block";
+
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+    const vencido = dados.dataFinal < hoje;
+    const diffDias = Math.ceil((dados.dataFinal - hoje) / (1000 * 60 * 60 * 24));
+
+    let corDestaque = "var(--color-primary)";
+    let iconeStatus = "📅";
+    if (vencido) {
+        corDestaque = "#d9534f";
+        iconeStatus = "⛔";
+    } else if (diffDias <= 3) {
+        corDestaque = "#e08e0b";
+        iconeStatus = "⚠️";
     }
 
-    if (mudou) {
-        // Atualiza o valor do campo no calendário
-        this.value = dataSelecionada.toISOString().split('T')[0];
-        
-        // Avisa o usuário do porquê da mudança (Pedagogia Jurídica)
-        alert("📌 Ajuste Automático:\nSua data foi ajustada para " + 
-              dataSelecionada.toLocaleDateString('pt-BR') + 
-              ", pois o prazo só começa a contar no primeiro dia útil seguinte.");
+    let statusTexto = "";
+    if (vencido) {
+        statusTexto = `<strong style="color: #d9534f;">Este prazo já venceu!</strong>`;
+    } else if (diffDias === 0) {
+        statusTexto = `<strong style="color: #e08e0b;">Vence HOJE!</strong>`;
+    } else if (diffDias === 1) {
+        statusTexto = `Vence <strong>amanhã</strong> (${obterNomeDiaSemana(dados.dataFinal)}).`;
+    } else {
+        statusTexto = `Faltam <strong>${diffDias}</strong> dias corridos até o vencimento (${obterNomeDiaSemana(dados.dataFinal)}).`;
     }
-});
+
+    let html = `
+        <div class="card-vencimento" style="border-color: ${corDestaque};">
+            <p style="font-size: 1.25rem; color: ${corDestaque}; margin: 0; font-weight: 700;">
+                ${iconeStatus} Prazo Final: ${formatarDataBR(dados.dataFinal)}
+            </p>
+            <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: #555;">
+                ${statusTexto}
+            </p>
+        </div>
+    `;
+
+    // Alerta de Férias dos Advogados (19/12 a 20/01)
+    if (dados.passaFeriasAdv) {
+        if (perfilAtual === 'advogado') {
+            html += `
+                <div class="alerta-box alerta-azul">
+                    ⚖️ <strong>Férias dos Advogados (19/12 a 20/01 – Art. 220 CPC):</strong><br>
+                    Este intervalo intercepta as férias da advocacia. Por segurança jurídica, o simulador suspendeu a contagem apenas durante o recesso forense oficial do TJPE (20/12 a 06/01). Caso o processo não tramite em segredo de justiça nem envolva matéria urgente (Art. 215 CPC / CPP), considere a suspensão legal dos prazos processuais até <strong>20 de janeiro</strong>.
+                </div>`;
+        } else {
+            html += `
+                <div class="alerta-box alerta-amarelo">
+                    🏖️ <strong>Aviso sobre Férias dos Advogados (19/12 a 20/01):</strong><br>
+                    Este prazo passa pelo período de férias dos advogados (Art. 220 do CPC). Por segurança, não aumentamos o seu prazo após 06/01. <strong>Não espere acabar!</strong> Procure a Defensoria Pública ou seu advogado imediatamente.
+                </div>`;
+        }
+    }
+
+    // Alerta de Prazo Vencido
+    if (vencido) {
+        html += (perfilAtual === 'leigo')
+            ? `<div class="alerta-box alerta-vermelho">⚠️ <strong>Prazo Vencido?</strong> Não se desespere! Procure a Defensoria Pública ou um advogado hoje mesmo para verificar se ainda cabe justificativa ou outra medida no processo.</div>`
+            : `<div class="alerta-box alerta-vermelho">⚠️ <strong>Prazo fatal ultrapassado</strong> na data atual. Verifique eventual suspensão local, indisponibilidade do PJe ou hipótese de justa causa (Art. 223 CPC).</div>`;
+    }
+
+    // Alerta de Prorrogação
+    if (dados.houveProrrogacao) {
+        html += `
+            <div class="alerta-box alerta-tema">
+                📢 <strong>Prorrogação do Vencimento (Art. 224, §1º CPC):</strong> O termo final recaiu em fim de semana, feriado ou recesso do TJPE e foi prorrogado para o primeiro dia útil seguinte.
+            </div>`;
+    }
+
+    // Alertas Específicos de Categoria
+    if (dados.cat === "violencia") {
+        html += `<div class="alerta-box alerta-amarelo">⚠️ <strong>Atenção (Medida Protetiva):</strong> Confira sempre o prazo exato escrito no mandado pelo Juiz. Na dúvida, utilize o prazo menor por segurança.</div>`;
+    }
+    if (dados.cat === "omissao") {
+        html += `<div class="alerta-box alerta-azul">ℹ️ <strong>Omissão de prazo:</strong> Quando não há prazo escrito no mandado, aplica-se a regra subsidiária de <strong>5 dias</strong> (Art. 218, §3º CPC / Art. 800, §3º CPP).</div>`;
+    }
+
+    // Dica da Oficiala (Modo Leigo)
+    if (perfilAtual === 'leigo') {
+        html += `
+            <div class="alerta-box" style="background: #fff; border: 1px solid var(--border-color); color: #555;">
+                <span class="satisfy" style="font-size: 1.25rem;">Dica da Oficiala:</span><br>
+                Este prazo é contado em <strong>dias ${dados.info.tipo === 'uteis' ? 'úteis' : 'corridos'}</strong>. Leve o papel (ou PDF no celular) e confirme sempre a data final com seu Advogado(a) ou Defensor(a) Público(a).
+            </div>`;
+    }
+
+    // Resumo Técnico Rodapé do Card
+    html += `
+        <p style="margin: 10px 0 6px 0; font-size: 0.8rem; color: #666; text-align: center; line-height: 1.5;">
+            <strong>Termo Inicial:</strong> ${formatarDataBR(dados.dataTermoInicial)} |
+            <strong>Início (Dia 1):</strong> ${dados.dataDia1 ? formatarDataBR(dados.dataDia1) : '-'}<br>
+            <strong>Contagem:</strong> ${dados.qtdDias} dias ${dados.info.tipo === 'uteis' ? 'úteis' : 'corridos'}${dados.isDobro ? ' (em dobro)' : ''} |
+            <strong>Base:</strong> ${dados.info.base}
+        </p>
+    `;
+
+    // Botão Memória de Cálculo Expansível
+    const listaMemoriaHTML = dados.memoria.map(m => `
+        <div class="memoria-item">
+            <span><strong>${m.data}</strong> (${m.semana})</span>
+            <span class="badge-dia ${m.classe}">${m.status}</span>
+        </div>
+    `).join('');
+
+    html += `
+        <button type="button" class="btn-memoria" onclick="toggleMemoria(this)">
+            <span>🔍 Ver memória de cálculo (dia a dia)</span>
+            <span id="seta-memoria">▼</span>
+        </button>
+        <div id="memoria-lista" class="memoria-lista">
+            ${listaMemoriaHTML}
+        </div>
+    `;
+
+    resDiv.innerHTML = html;
+
+    // Monta texto de resumo para Copiar e WhatsApp
+    let resumo = `📌 *Simulador de Prazos - TJPE*\n` +
+        `────────────────────\n` +
+        `🗓️ *PRAZO FINAL:* ${formatarDataBR(dados.dataFinal)} (${obterNomeDiaSemana(dados.dataFinal)})\n` +
+        `*Área:* ${dados.catTexto}\n` +
+        `*Ato:* ${dados.atoSel}\n` +
+        `*Termo Inicial:* ${formatarDataBR(dados.dataTermoInicial)} | *Dia 1:* ${dados.dataDia1 ? formatarDataBR(dados.dataDia1) : '-'}\n` +
+        `*Contagem:* ${dados.qtdDias} dias ${dados.info.tipo === 'uteis' ? 'úteis' : 'corridos'}${dados.isDobro ? ' (em dobro)' : ''}\n` +
+        `*Fundamento:* ${dados.info.base}\n`;
+
+    if (dados.houveProrrogacao) {
+        resumo += `📢 *Nota:* Vencimento prorrogado para o próximo dia útil.\n`;
+    }
+    if (dados.passaFeriasAdv) {
+        resumo += `🏖️ *Aviso:* Intercepta as férias dos advogados (19/12 a 20/01 – Art. 220 CPC).\n`;
+    }
+    if (vencido) {
+        resumo += `⚠️ *Atenção:* Este prazo já venceu!\n`;
+    }
+
+    if (perfilAtual === 'leigo') {
+        resumo += `────────────────────\n` +
+            `💡 *Dica da Oficiala:* Procure um advogado ou a Defensoria Pública com o mandado e seus documentos para confirmar o prazo.\n` +
+            `_Simulador por Belizza Araújo - Oficiala de Justiça do TJPE_`;
+    } else {
+        resumo += `────────────────────\n` +
+            `_Calculado via Simulador TJPE - Belizza Araújo_`;
+    }
+
+    ultimoCalculo = {
+        titulo: `Prazo TJPE: ${dados.atoSel}`,
+        descricao: resumo.replace(/\*/g, ''),
+        dataEvento: dados.dataFinal,
+        resumoTexto: resumo
+    };
+
+    document.getElementById("acoes-resultado").style.display = "grid";
+    document.getElementById("secao-pos-calculo").style.display = (perfilAtual === 'leigo') ? "block" : "none";
+}
+
+function toggleMemoria(btn) {
+    const lista = document.getElementById("memoria-lista");
+    const seta = document.getElementById("seta-memoria");
+    const aberto = lista.style.display === "block";
+    lista.style.display = aberto ? "none" : "block";
+    seta.innerText = aberto ? "▼" : "▲";
+}
+
+// ============================================================================
+// 8. EXPORTAÇÃO: COPIAR, WHATSAPP E AGENDA (.ICS)
+// ============================================================================
+function copiarResumo() {
+    if (!ultimoCalculo) return;
+    const textoLimpo = ultimoCalculo.resumoTexto.replace(/\*/g, '');
+
+    const textarea = document.createElement("textarea");
+    textarea.value = textoLimpo;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+
+    try {
+        document.execCommand("copy");
+        const btn = document.getElementById("btnCopiar");
+        const original = btn.innerHTML;
+        btn.innerHTML = "✅ Copiado!";
+        setTimeout(() => { btn.innerHTML = original; }, 2200);
+    } catch (err) {
+        exibirErro("Não foi possível copiar automaticamente. Selecione o texto no quadro acima.");
+    }
+    document.body.removeChild(textarea);
+}
+
+function enviarWhatsApp() {
+    if (!ultimoCalculo) return;
+    let mensagem = ultimoCalculo.resumoTexto;
+    if (perfilAtual === 'leigo') {
+        mensagem += `\n────────────────────\n📍 *DEFENSORIA PÚBLICA DE PE:*\n` +
+            `- Endereços: https://www.defensoria.pe.def.br/enderecos/capital/\n` +
+            `- Documentos: https://www.defensoria.pe.def.br/documentacao_necessaria/`;
+    }
+    const url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(mensagem);
+    window.open(url, '_blank');
+}
+
+function baixarICS() {
+    if (!ultimoCalculo) return;
+
+    const dt = ultimoCalculo.dataEvento;
+    const ano = dt.getFullYear();
+    const mes = String(dt.getMonth() + 1).padStart(2, '0');
+    const dia = String(dt.getDate()).padStart(2, '0');
+    const dataFormatadaICS = `${ano}${mes}${dia}`;
+
+    // Dia seguinte para evento de dia inteiro (padrão RFC 5545)
+    const dtFim = new Date(dt.getTime());
+    dtFim.setDate(dtFim.getDate() + 1);
+    const anoF = dtFim.getFullYear();
+    const mesF = String(dtFim.getMonth() + 1).padStart(2, '0');
+    const diaF = String(dtFim.getDate()).padStart(2, '0');
+    const dataFimICS = `${anoF}${mesF}${diaF}`;
+
+    const agora = new Date();
+    const stamp = `${agora.getFullYear()}${String(agora.getMonth()+1).padStart(2,'0')}${String(agora.getDate()).padStart(2,'0')}T120000Z`;
+    const descEscapada = ultimoCalculo.descricao.replace(/\n/g, '\\n');
+
+    // Inclui alarme (VALARM) de 48 horas (2 dias) antes do vencimento
+    const conteudoICS = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Simulador Prazos TJPE - Belizza Araujo//PT-BR",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        `UID:tjpe-${stamp}-${Math.floor(Math.random()*10000)}@belizzaaraujo`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART;VALUE=DATE:${dataFormatadaICS}`,
+        `DTEND;VALUE=DATE:${dataFimICS}`,
+        `SUMMARY:${ultimoCalculo.titulo}`,
+        `DESCRIPTION:${descEscapada}`,
+        "BEGIN:VALARM",
+        "TRIGGER:-P2D",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:Lembrete de Prazo Judicial TJPE (faltam 2 dias)",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+    ].join("\r\n");
+
+    const blob = new Blob([conteudoICS], { type: "text/calendar;charset=utf-8" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `Prazo_TJPE_${dia}-${mes}-${ano}.ics`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
 
 function abrirDocumentosDefensoria() {
     window.open("https://www.defensoria.pe.def.br/documentacao_necessaria/", "_blank");
@@ -599,7 +1641,6 @@ function abrirDocumentosDefensoria() {
 function abrirContatosDefensoria() {
     window.open("https://www.defensoria.pe.def.br/enderecos/capital/", "_blank");
 }
-  
 </script>
 
 </body>
