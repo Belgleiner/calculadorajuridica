@@ -1092,7 +1092,7 @@ document.getElementById('data').addEventListener('change', function() {
     if (check.naoUtil) {
         const dataAjustada = proximoDiaUtil(dataOriginal);
         this.value = formatarISO(dataAjustada);
-        avisoDiv.innerHTML = `📌 <strong>Ajuste Automático (Art. 224, §2º CPC):</strong> A data informada (${formatarDataBR(dataOriginal)}) caiu em <strong>${check.motivo}</strong>. Como a data inicial não ocorre em dia não útil, ela foi ajustada para <strong>${formatarDataBR(dataAjustada)}</strong>.`;
+        avisoDiv.innerHTML = `📌 <strong>Ajuste Automático (Art. 224, §2º CPC):</strong> A data informada (${formatarDataBR(dataOriginal)}) caiu em <strong>${check.motivo}</strong>. Como a data inicial da contagem ocorre apenas em dias úteis, ela foi ajustada para <strong>${formatarDataBR(dataAjustada)}</strong>.`;
         avisoDiv.style.display = "block";
     }
 });
