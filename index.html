@@ -1641,6 +1641,30 @@ function abrirDocumentosDefensoria() {
 function abrirContatosDefensoria() {
     window.open("https://www.defensoria.pe.def.br/enderecos/capital/", "_blank");
 }
+
+// ============================================================================
+// 9. REGISTRO E ATUALIZAÇÃO AUTOMÁTICA DO SERVICE WORKER (PWA)
+// ============================================================================
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+            .then((reg) => {
+                // Verifica se há atualização sempre que o app é aberto
+                reg.update();
+
+                // Recarrega automaticamente quando o novo SW assumir o controle
+                let atualizando = false;
+                navigator.serviceWorker.addEventListener('controllerchange', () => {
+                    if (!atualizando) {
+                        atualizando = true;
+                        window.location.reload();
+                    }
+                });
+            })
+            .catch((err) => console.error('Erro ao registrar Service Worker:', err));
+    });
+}
+
 </script>
 
 </body>
