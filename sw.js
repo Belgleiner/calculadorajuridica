@@ -1,7 +1,7 @@
 const CACHE_NAME = 'simulador-prazos-belizza-v3';
 const ASSETS = [
   './',
-  './prazos.html',
+  './index.html',
   'https://fonts.googleapis.com/css2?family=Satisfy&display=swap'
 ];
 
