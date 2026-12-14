@@ -1494,7 +1494,7 @@ function renderizarResultadoDias(dados) {
     }
 
     const subnotaLeigo = perfilAtual === 'leigo'
-        ? `<div class="subnota-vencimento">⏳ <strong>Limite no processo:</strong> Essa data é o dia em que a defesa ou manifestação precisa estar no processo. Procure a Defensoria Pública ou um(a) advogado(a) <strong>antes</strong> dela para haver tempo de analisar e protocolar.</div>`
+        ? `<div class="subnota-vencimento">⏳ <strong>Prazo final para agir:</strong> Essa data é o último dia para sua defesa ou manifestação chegar ao processo. Procure a Defensoria Pública ou um(a) advogado(a) <strong>antes</strong> dela para haver tempo de analisar e protocolar.</div>`
         : '';
 
     let html = `
@@ -1610,7 +1610,7 @@ function renderizarResultadoDias(dados) {
     }
 
     if (perfilAtual === 'leigo') {
-        resumo += `⏳ *Limite no processo:* Essa data é o dia em que a defesa ou manifestação precisa estar no processo. Procure a Defensoria Pública ou um(a) advogado(a) *antes* dela.\n`;
+        resumo += `⏳ *Prazo final para agir:* Essa data é o último dia para sua defesa ou manifestação chegar ao processo. Procure a Defensoria Pública ou um(a) advogado(a) *antes* dela.\n`;
     }
     if (dados.houveProrrogacao) {
         resumo += `🌿 *Prorrogação:* Data final movida para o próximo dia útil.\n`;
