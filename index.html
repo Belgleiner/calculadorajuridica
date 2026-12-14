@@ -250,6 +250,14 @@
         border: 1px dashed var(--color-secondary);
         text-align: left;
         gap: 10px;
+        transition: opacity 0.2s ease;
+    }
+
+    .checkbox-container.bloqueado {
+        opacity: 0.65;
+        background: #f4f4f4;
+        border-style: solid;
+        border-color: #d5d5d5;
     }
 
     .checkbox-container input[type="checkbox"] {
@@ -267,6 +275,17 @@
         cursor: pointer;
         color: var(--text-label);
         line-height: 1.4;
+    }
+
+    .aviso-bloqueio-dobro {
+        display: none;
+        margin-top: 6px;
+        padding: 6px 10px;
+        border-radius: 8px;
+        background: #fff3cd;
+        color: #856404;
+        font-size: 0.78rem;
+        font-weight: 500;
     }
 
     .nota-municipal {
@@ -675,10 +694,15 @@
 
     <div class="checkbox-container" id="box-dobro">
         <input type="checkbox" id="prazoDobro">
-        <label for="prazoDobro" id="lbl-dobro">
-            Sou assistido pela <strong>Defensoria Pública</strong> (Prazo em Dobro).<br>
-            ⚠️ Não marque em caso de prazo para pagamento, desocupar imóvel ou prazos para plano/hospital.
-        </label>
+        <div style="flex: 1;">
+            <label for="prazoDobro" id="lbl-dobro">
+                Sou assistido pela <strong>Defensoria Pública</strong> (Prazo em Dobro).<br>
+                ⚠️ Não marque em caso de prazo para pagamento, desocupar imóvel ou prazos para plano/hospital.
+            </label>
+            <div id="aviso-bloqueio-dobro" class="aviso-bloqueio-dobro">
+                🔒 Prazo em dobro desativado automaticamente para este tipo de obrigação (pagamento, desocupação ou saúde).
+            </div>
+        </div>
     </div>
 
     <div id="nota-feriados-municipais" class="nota-municipal" style="display: none;">
@@ -1017,6 +1041,7 @@ function mudarPerfil(perfil, salvar = true) {
         document.getElementById("secao-pos-calculo").style.display = "none";
     }
 
+    atualizarEstadoDobroLeigo();
     atualizarLabelData();
     limparSaida();
 }
@@ -1026,6 +1051,7 @@ function alternarModoAdv() {
     document.getElementById("bloco-tabela").style.display = (modo === "tabela") ? "block" : "none";
     document.getElementById("bloco-livre").style.display = (modo === "livre") ? "block" : "none";
     verificarTipoInputData();
+    atualizarEstadoDobroLeigo();
     atualizarLabelData();
 }
 
@@ -1033,6 +1059,7 @@ function atualizarLabelData() {
     const infoAtual = obterInfoAtoSelecionado();
     const isHoras = infoAtual && infoAtual.tipo === "horas";
     const isAudiencia = infoAtual && infoAtual.tipo === "audiencia";
+    const contaDaAudiencia = infoAtual && infoAtual.contaDaAudiencia === true;
 
     const lbl = document.getElementById("lbl-data");
     if (isHoras) {
@@ -1043,6 +1070,10 @@ function atualizarLabelData() {
         lbl.innerText = "Data da Audiência marcada no papel (opcional):";
         return;
     }
+    if (contaDaAudiencia) {
+        lbl.innerText = "Data em que aconteceu a Audiência:";
+        return;
+    }
 
     if (perfilAtual === 'leigo') {
         lbl.innerText = "Data que recebeu o papel (ou data da audiência):";
@@ -1051,6 +1082,41 @@ function atualizarLabelData() {
         lbl.innerText = (marco === 'dje')
             ? "Data da Disponibilização no DJe (será somado +1 dia útil para publicação):"
             : "Data da Juntada do mandado, intimação eletrônica PJe ou audiência:";
+    }
+}
+
+function atualizarEstadoDobroLeigo() {
+    const checkbox = document.getElementById("prazoDobro");
+    const box = document.getElementById("box-dobro");
+    const aviso = document.getElementById("aviso-bloqueio-dobro");
+
+    if (perfilAtual !== 'leigo') {
+        checkbox.disabled = false;
+        box.classList.remove("bloqueado");
+        aviso.style.display = "none";
+        return;
+    }
+
+    const cat = document.getElementById("categoria").value;
+    const atoSel = document.getElementById("ato").value;
+    const textoAto = atoSel.toLowerCase();
+
+    const ehExcecaoSemDobro =
+        cat === "imobiliario" ||
+        cat === "saude" ||
+        textoAto.includes("pagar") ||
+        textoAto.includes("pagamento") ||
+        textoAto.includes("desocupação");
+
+    if (ehExcecaoSemDobro) {
+        checkbox.checked = false;
+        checkbox.disabled = true;
+        box.classList.add("bloqueado");
+        aviso.style.display = "block";
+    } else {
+        checkbox.disabled = false;
+        box.classList.remove("bloqueado");
+        aviso.style.display = "none";
     }
 }
 
@@ -1070,6 +1136,7 @@ function carregarSubcategorias() {
         ato.innerHTML = '<option value="">Selecione a área primeiro</option>';
     }
     verificarTipoInputData();
+    atualizarEstadoDobroLeigo();
     atualizarLabelData();
 }
 
@@ -1104,6 +1171,7 @@ function verificarTipoInputData() {
         inputDateTime.style.display = "none";
         boxDobro.style.display = "flex";
     }
+    atualizarEstadoDobroLeigo();
     atualizarLabelData();
 }
 
@@ -1157,7 +1225,8 @@ function calcular() {
 
     const modoAdv = (perfilAtual === 'advogado') ? document.getElementById("tipoCalculoAdv").value : "tabela";
     const marcoAdv = (perfilAtual === 'advogado') ? document.getElementById("marcoInicialAdv").value : "juntada";
-    const isDobro = document.getElementById("prazoDobro").checked;
+    const checkboxDobro = document.getElementById("prazoDobro");
+    const isDobro = !checkboxDobro.disabled && checkboxDobro.checked;
 
     let info = null;
     let cat = "";
@@ -1555,7 +1624,7 @@ function renderizarResultadoDias(dados) {
         html += `
             <div class="alerta-box" style="background: #fff; border: 1px solid var(--border-color); color: #555;">
                 <span class="satisfy" style="font-size: 1.25rem;">Dica da Oficiala:</span><br>
-                Este prazo é contado em <strong>dias ${dados.info.tipo === 'uteis' ? 'úteis' : 'corridos'}</strong>. A <strong>Data Final</strong> é o dia em que a defesa ou manifestação precisa estar no processo — procure um(a) advogado(a) ou a Defensoria Pública <strong>antes</strong> dessa data, levando o mandado (ou foto/PDF) e seus documentos.
+                Este prazo é contado em <strong>dias ${dados.info.tipo === 'uteis' ? 'úteis' : 'corridos'}</strong>. Procure um(a) advogado(a) ou a Defensoria Pública <strong>antes</strong> da data final, levando o mandado (ou foto/PDF) e seus documentos.
             </div>`;
     }
 
