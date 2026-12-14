@@ -1411,10 +1411,7 @@ function renderizarResultadoHoras(catTexto, atoSel, info, dataInicioHora, dataFi
                 Data Inicial: <strong>${formatarDataHoraBR(dataInicioHora)}</strong> (${info.dias} horas contínuas)
             </p>
             ${perfilAtual === 'leigo'
-                ? `<div class="subnota-vencimento">🏥 <strong>Tempo de espera pelo hospital:</strong> Esse prazo em horas serve para a parte autora saber até quando pode aguardar o cumprimento da ordem pelo hospital.</div>`
-                : ''}
-        </div>
-
+              
         <div class="alerta-box alerta-amarelo">
             ⏳ <strong>Prazo para o cumprimento pelo hospital (${info.dias}h contínuas):</strong><br>
             Este prazo indica o tempo que a parte autora pode esperar pelo cumprimento da liminar/ordem pelo hospital, contando as horas de forma contínua (inclusive fins de semana, feriados e recesso). Se o prazo terminar até <strong>${formatarDataHoraBR(dataFinalHora)}</strong> sem cumprimento, avise imediatamente a Defensoria Pública ou seu advogado(a).
