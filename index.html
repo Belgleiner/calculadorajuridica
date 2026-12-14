@@ -1410,9 +1410,6 @@ function renderizarResultadoHoras(catTexto, atoSel, info, dataInicioHora, dataFi
             <p style="margin: 8px 0 0 0; font-size: 0.9rem; color: #555;">
                 Data Inicial: <strong>${formatarDataHoraBR(dataInicioHora)}</strong> (${info.dias} horas contínuas)
             </p>
-            ${perfilAtual === 'leigo'
-                ? `<div class="subnota-vencimento">🏥 <strong>Tempo de espera pelo hospital:</strong> Esse prazo em horas serve para a parte autora saber até quando pode aguardar o cumprimento da ordem pelo hospital.</div>`
-                : ''}
         </div>
 
         <div class="alerta-box alerta-amarelo">
@@ -1436,7 +1433,6 @@ function renderizarResultadoHoras(catTexto, atoSel, info, dataInicioHora, dataFi
 
     if (perfilAtual === 'leigo') {
         resumo += `┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n` +
-            `🏥 *Espera pelo hospital:* Prazo em horas para a parte autora saber o tempo que pode aguardar o cumprimento pelo hospital.\n` +
             `⏳ *Acompanhamento:* Fale com a Defensoria Pública ou com seu advogado(a) caso o prazo se esgote sem cumprimento.\n` +
             `💡 *Dica da Oficiala:* Guarde o mandado e avise imediatamente quem acompanha o processo se o hospital não cumprir no prazo.\n` +
             `────────────────────\n` +
