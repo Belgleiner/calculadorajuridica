@@ -622,14 +622,14 @@
             <option value="civil">1. Cível (Contratos, Cobranças e Outros)</option>
             <option value="juizado">2. Juizado Especial (Pequenas Causas)</option>
             <option value="familia">3. Família (Pensão, Guarda, Divórcio e Curatela)</option>
-            <option value="imobiliario">4. Imobiliário (Despejo e Saída de Imóvel)</option>
+            <option value="imobiliario">4. Imobiliário (Despejo, Saída de Imóvel e Usucapião)</option>
             <option value="execucoes">5. Execução e Dívidas (Penhora, Impostos e Protestos)</option>
             <option value="urgentes">6. Busca e Apreensão (Veículos e Bens)</option>
             <option value="saude">7. Saúde (Planos, SUS, Medicamentos e Cirurgias)</option>
             <option value="violencia">8. Violência Doméstica e Proteção (Lei Maria da Penha e Lei Henry Borel)</option>
             <option value="eca">9. Infância e Juventude (ECA - Guarda e Ato Infracional)</option>
             <option value="criminal">10. Criminal (Processos Criminais e Tribunal do Júri)</option>
-            <option value="despachos">11. Ordens Gerais do Juiz (Despachos e Decisões)</option>
+            <option value="despachos">11. Ordens Gerais do Juiz (Despachos e Decisões - ordens fora das listas acima)</option>
             <option value="omissao">12. Sem prazo escrito no papel (Omissão)</option>
         </select>
 
@@ -905,17 +905,18 @@ const prazos = {
         "Recurso Inominado (Reclamar da sentença) – 10 dias": { dias: 10, tipo: "uteis", base: "Art. 42 da Lei 9.099/95" },
         "Embargos de Declaração (Dúvida na sentença) – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 49 da Lei 9.099/95" }
     },
-    familia: {
+   familia: {
         "Intimação apenas para comparecer à Audiência (sem prazo em dias)": { dias: 0, tipo: "audiencia", base: "Art. 695 do CPC" },
-        "Pagar ou justificar atraso de Pensão (sob pena de Prisão) – 3 dias": { dias: 3, tipo: "uteis", base: "Art. 528 do CPC" },
-        "Falar sobre a justificativa do devedor (Atraso de Pensão) – 10 dias": { dias: 10, tipo: "uteis", base: "Art. 528, §2º do CPC" },
-        "Defesa em Ação de Alimentos / Guarda / Divórcio – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335 do CPC" },
-        "Prazo após Audiência de Conciliação/Mediação – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335, I do CPC", contaDaAudiencia: true },
-        "Defesa em Interdição / Curatela (após entrevista) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 752 do CPC", contaDaAudiencia: true },
+      "Prazo após Audiência de Conciliação/Mediação – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335, I do CPC", contaDaAudiencia: true },  
+     "Pagar ou justificar atraso de Pensão (sob pena de Prisão) – 3 dias": { dias: 3, tipo: "uteis", base: "Art. 528 do CPC" },
+       "Pagar dívida de Pensão (sob pena de Penhora) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 523 do CPC" },
+     "Falar sobre a justificativa do devedor (Atraso de Pensão) – 10 dias": { dias: 10, tipo: "uteis", base: "Art. 528, §2º do CPC" },
+          "Defesa em Ação de Alimentos / Guarda / Divórcio – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335 do CPC" },
+               "Defesa em Interdição / Curatela (após entrevista) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 752 do CPC", contaDaAudiencia: true },
         "Recurso – Apelação – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 1.003, §5º do CPC" }
     },
     imobiliario: {
-        "Defesa em Ação de Despejo (Contestação) – 15 dias": { dias: 15, tipo: "uteis", base: "Lei 8.245/91 (Lei do Inquilinato)" },
+        "Defesa (Contestação) – 15 dias": { dias: 15, tipo: "uteis", base: "Lei 8.245/91 (Lei do Inquilinato)" },
         "Desocupação voluntária (Prazo para sair do imóvel) – 30 dias": { dias: 30, tipo: "corridos", base: "Art. 63 da Lei 8.245/91" },
         "Desocupação em liminar (Prazo fixado pelo Juiz) – 15 dias": { dias: 15, tipo: "corridos", base: "Art. 59, §1º da Lei 8.245/91" }
     },
