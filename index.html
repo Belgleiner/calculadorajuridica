@@ -337,6 +337,15 @@
         text-align: center;
     }
 
+    .subnota-vencimento {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px dashed var(--border-color);
+        font-size: 0.85rem;
+        color: var(--text-label);
+        line-height: 1.45;
+    }
+
     .alerta-box {
         padding: 12px 14px;
         border-radius: 10px;
@@ -905,14 +914,14 @@ const prazos = {
         "Recurso Inominado (Reclamar da sentença) – 10 dias": { dias: 10, tipo: "uteis", base: "Art. 42 da Lei 9.099/95" },
         "Embargos de Declaração (Dúvida na sentença) – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 49 da Lei 9.099/95" }
     },
-   familia: {
+    familia: {
         "Intimação apenas para comparecer à Audiência (sem prazo em dias)": { dias: 0, tipo: "audiencia", base: "Art. 695 do CPC" },
-      "Prazo após Audiência de Conciliação/Mediação – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335, I do CPC", contaDaAudiencia: true },  
-     "Pagar ou justificar atraso de Pensão (sob pena de Prisão) – 3 dias": { dias: 3, tipo: "uteis", base: "Art. 528 do CPC" },
-       "Pagar dívida de Pensão (sob pena de Penhora) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 523 do CPC" },
-     "Falar sobre a justificativa do devedor (Atraso de Pensão) – 10 dias": { dias: 10, tipo: "uteis", base: "Art. 528, §2º do CPC" },
-          "Defesa em Ação de Alimentos / Guarda / Divórcio – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335 do CPC" },
-               "Defesa em Interdição / Curatela (após entrevista) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 752 do CPC", contaDaAudiencia: true },
+        "Prazo após Audiência de Conciliação/Mediação – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335, I do CPC", contaDaAudiencia: true },
+        "Pagar ou justificar atraso de Pensão (sob pena de Prisão) – 3 dias": { dias: 3, tipo: "uteis", base: "Art. 528 do CPC" },
+        "Pagar dívida de Pensão (sob pena de Penhora) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 523 do CPC" },
+        "Falar sobre a justificativa do devedor (Atraso de Pensão) – 10 dias": { dias: 10, tipo: "uteis", base: "Art. 528, §2º do CPC" },
+        "Defesa em Ação de Alimentos / Guarda / Divórcio – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335 do CPC" },
+        "Defesa em Interdição / Curatela (após entrevista) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 752 do CPC", contaDaAudiencia: true },
         "Recurso – Apelação – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 1.003, §5º do CPC" }
     },
     imobiliario: {
@@ -1322,6 +1331,41 @@ function exibirBotoesAposCalculo() {
     document.getElementById("secao-pos-calculo").style.display = (perfilAtual === 'leigo') ? "block" : "none";
 }
 
+function montarResumoVisualLaw({
+    destaqueTitulo,
+    destaqueValor,
+    linhasResumo,
+    alertaExtra,
+    orientacaoFinal,
+    linkApp,
+    rodapeAssinatura
+}) {
+    const linhasFormatadas = linhasResumo.map(item => `▪ *${item.rotulo}:* ${item.valor}`).join('\n');
+
+    let texto = `⚖️ *SIMULADOR DE PRAZOS – TJPE*\n` +
+        `━━━━━━━━━━━━━━━━━━━━\n` +
+        `${destaqueTitulo}\n` +
+        `👉 *${destaqueValor}*\n` +
+        `━━━━━━━━━━━━━━━━━━━━\n` +
+        `${linhasFormatadas}\n`;
+
+    if (alertaExtra) {
+        texto += `━━━━━━━━━━━━━━━━━━━━\n` +
+            `${alertaExtra}\n`;
+    }
+
+    if (orientacaoFinal) {
+        texto += `━━━━━━━━━━━━━━━━━━━━\n` +
+            `${orientacaoFinal}\n`;
+    }
+
+    texto += `━━━━━━━━━━━━━━━━━━━━\n` +
+        `🔗 *Calcular prazo:* ${linkApp}\n` +
+        `_${rodapeAssinatura}_`;
+
+    return texto;
+}
+
 function renderizarResultadoAudiencia(catTexto, atoSel, info, dataAud) {
     const resDiv = document.getElementById("resultado");
     resDiv.style.display = "block";
@@ -1336,6 +1380,9 @@ function renderizarResultadoAudiencia(catTexto, atoSel, info, dataAud) {
             <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: #555;">
                 Data marcada: ${textoDataAud}
             </p>
+            ${perfilAtual === 'leigo'
+                ? `<div class="subnota-vencimento">📌 <strong>Atenção:</strong> Esta data marca a audiência. Procure a Defensoria Pública ou um(a) advogado(a) <strong>antes</strong> dela para se orientar.</div>`
+                : ''}
         </div>
 
         <div class="alerta-box alerta-amarelo">
@@ -1350,18 +1397,30 @@ function renderizarResultadoAudiencia(catTexto, atoSel, info, dataAud) {
     `;
 
     const linkApp = obterLinkSimulador();
-    const resumo = `📌 *Simulador de Prazos - TJPE*\n` +
-        `────────────────────\n` +
-        `🗓️ *AUDIÊNCIA DESIGNADA:* ${dataAud ? formatarDataBR(dataAud) : 'Conforme mandado'}\n` +
-        `*Área:* ${catTexto}\n` +
-        `*Ato:* ${atoSel}\n` +
-        `⚠️ *Orientação:* Não há prazo em dias para aguardar. Compareça no dia e hora marcados com advogado ou Defensoria Pública.\n` +
-        `────────────────────\n` +
-        `🔗 *Calcule seu prazo também:* ${linkApp}\n` +
-        `_Simulador por Belizza Araújo - Oficiala de Justiça do TJPE_`;
+    const dataAudStr = dataAud ? `${formatarDataBR(dataAud)} (${obterNomeDiaSemana(dataAud)})` : "Conforme o mandado";
+
+    const resumo = montarResumoVisualLaw({
+        destaqueTitulo: "🗓️ *AUDIÊNCIA DESIGNADA*",
+        destaqueValor: dataAudStr,
+        linhasResumo: [
+            { rotulo: "Área", valor: catTexto },
+            { rotulo: "Ato", valor: atoSel },
+            { rotulo: "Base legal", valor: info.base }
+        ],
+        alertaExtra: perfilAtual === 'leigo'
+            ? "⏳ *Como agir:* Procure a Defensoria Pública ou um(a) advogado(a) *antes* da data da audiência."
+            : "📌 *Registro:* Intimação para comparecimento na data designada (sem contagem de prazo em dias).",
+        orientacaoFinal: perfilAtual === 'leigo'
+            ? "💡 *Dica:* Compareça no dia e hora marcados com seus documentos e seu advogado(a) ou defensor(a)."
+            : null,
+        linkApp,
+        rodapeAssinatura: perfilAtual === 'leigo'
+            ? "Belizza Araújo – Oficiala de Justiça do TJPE"
+            : "Simulador TJPE – Belizza Araújo"
+    });
 
     ultimoCalculo = {
-        titulo: `Audiência TJPE - ${catTexto}`,
+        titulo: `Audiência TJPE – ${catTexto}`,
         descricao: resumo.replace(/\*/g, ''),
         dataEvento: dataAud || new Date(),
         resumoTexto: resumo,
@@ -1387,6 +1446,9 @@ function renderizarResultadoHoras(catTexto, atoSel, info, dataInicioHora, dataFi
             <p style="margin: 8px 0 0 0; font-size: 0.9rem; color: #555;">
                 Data Inicial: <strong>${formatarDataHoraBR(dataInicioHora)}</strong> (${info.dias} horas contínuas)
             </p>
+            ${perfilAtual === 'leigo'
+                ? `<div class="subnota-vencimento">⏳ <strong>Limite urgente:</strong> Procure um(a) advogado(a) ou a Defensoria Pública <strong>antes</strong> desse horário para acompanhar o cumprimento.</div>`
+                : ''}
         </div>
 
         <div class="alerta-box alerta-amarelo">
@@ -1400,17 +1462,30 @@ function renderizarResultadoHoras(catTexto, atoSel, info, dataInicioHora, dataFi
     `;
 
     const linkApp = obterLinkSimulador();
-    const resumo = `📌 *Simulador de Prazos - TJPE (Urgência Saúde)*\n` +
-        `────────────────────\n` +
-        `⏰ *DATA E HORA FINAL:* ${formatarDataHoraBR(dataFinalHora)}\n` +
-        `*Data Inicial:* ${formatarDataHoraBR(dataInicioHora)}\n` +
-        `*Prazo:* ${info.dias} horas contínuas\n` +
-        `────────────────────\n` +
-        `🔗 *Calcule seu prazo também:* ${linkApp}\n` +
-        `_Simulador por Belizza Araújo - Oficiala de Justiça do TJPE_`;
+    const resumo = montarResumoVisualLaw({
+        destaqueTitulo: "⏰ *LIMITE URGENTE (HORAS CONTÍNUAS)*",
+        destaqueValor: formatarDataHoraBR(dataFinalHora),
+        linhasResumo: [
+            { rotulo: "Área", valor: catTexto },
+            { rotulo: "Ato", valor: atoSel },
+            { rotulo: "Data inicial", valor: formatarDataHoraBR(dataInicioHora) },
+            { rotulo: "Contagem", valor: `${info.dias} horas contínuas` },
+            { rotulo: "Base legal", valor: info.base }
+        ],
+        alertaExtra: perfilAtual === 'leigo'
+            ? "🚨 *Atenção:* Corre sem pausa (fins de semana, feriados e recesso). Acione a Defensoria ou advogado(a) *antes* do vencimento."
+            : "🚨 *Contagem contínua:* Prazo em horas sem suspensão por dias não úteis.",
+        orientacaoFinal: perfilAtual === 'leigo'
+            ? "💡 *Dica:* Se não houver cumprimento até a data e hora finais, avise imediatamente quem te acompanha no processo."
+            : null,
+        linkApp,
+        rodapeAssinatura: perfilAtual === 'leigo'
+            ? "Belizza Araújo – Oficiala de Justiça do TJPE"
+            : "Simulador TJPE – Belizza Araújo"
+    });
 
     ultimoCalculo = {
-        titulo: `Prazo Urgente Saúde (${info.dias}h) - TJPE`,
+        titulo: `Prazo Urgente (${info.dias}h) – TJPE`,
         descricao: resumo.replace(/\*/g, ''),
         dataEvento: dataFinalHora,
         resumoTexto: resumo,
@@ -1441,14 +1516,18 @@ function renderizarResultadoDias(dados) {
 
     let statusTexto = "";
     if (vencido) {
-        statusTexto = `<strong style="color: #d9534f;">Este prazo já venceu!</strong>`;
+        statusTexto = `<strong style="color: #d9534f;">Esta data final já passou!</strong>`;
     } else if (diffDias === 0) {
-        statusTexto = `<strong style="color: #e08e0b;">Vence HOJE!</strong>`;
+        statusTexto = `<strong style="color: #e08e0b;">A data final é HOJE!</strong>`;
     } else if (diffDias === 1) {
-        statusTexto = `Vence <strong>amanhã</strong> (${obterNomeDiaSemana(dados.dataFinal)}).`;
+        statusTexto = `A data final é <strong>amanhã</strong> (${obterNomeDiaSemana(dados.dataFinal)}).`;
     } else {
         statusTexto = `Faltam <strong>${diffDias}</strong> dias corridos até a data final (${obterNomeDiaSemana(dados.dataFinal)}).`;
     }
+
+    const subnotaLeigo = perfilAtual === 'leigo'
+        ? `<div class="subnota-vencimento">⏳ <strong>O que significa essa data:</strong> É o limite para a defesa ou manifestação estar no processo. Procure a Defensoria Pública ou um(a) advogado(a) <strong>antes</strong> dessa data para dar tempo de preparar e enviar.</div>`
+        : '';
 
     let html = `
         <div class="card-vencimento" style="border-color: ${corDestaque};">
@@ -1458,6 +1537,7 @@ function renderizarResultadoDias(dados) {
             <p style="margin: 8px 0 0 0; font-size: 0.92rem; color: #555;">
                 ${statusTexto}
             </p>
+            ${subnotaLeigo}
         </div>
     `;
 
@@ -1472,14 +1552,14 @@ function renderizarResultadoDias(dados) {
             html += `
                 <div class="alerta-box alerta-amarelo">
                     🏖️ <strong>Aviso sobre Férias dos Advogados (19/12 a 20/01):</strong><br>
-                    Este prazo passa pelo período de férias dos advogados (Art. 220 do CPC). Por segurança, não aumentamos o seu prazo após 06/01. <strong>Não espere acabar!</strong> Procure a Defensoria Pública ou seu advogado imediatamente.
+                    Este prazo passa pelo período de férias dos advogados (Art. 220 do CPC). Por segurança, não aumentamos o seu prazo após 06/01. <strong>Não espere chegar perto da data final!</strong> Procure a Defensoria Pública ou seu advogado <strong>antes</strong>.
                 </div>`;
         }
     }
 
     if (vencido) {
         html += (perfilAtual === 'leigo')
-            ? `<div class="alerta-box alerta-vermelho">⚠️ <strong>Prazo Vencido?</strong> Não se desespere! Procure a Defensoria Pública ou um advogado hoje mesmo para verificar se ainda cabe justificativa ou outra medida no processo.</div>`
+            ? `<div class="alerta-box alerta-vermelho">⚠️ <strong>Data Final Ultrapassada?</strong> Não se desespere! Procure a Defensoria Pública ou um advogado hoje mesmo para verificar se ainda cabe justificativa ou outra medida no processo.</div>`
             : `<div class="alerta-box alerta-vermelho">⚠️ <strong>Prazo fatal ultrapassado</strong> na data atual. Verifique eventual suspensão local, indisponibilidade do PJe ou hipótese de justa causa (Art. 223 CPC).</div>`;
     }
 
@@ -1501,7 +1581,7 @@ function renderizarResultadoDias(dados) {
         html += `
             <div class="alerta-box" style="background: #fff; border: 1px solid var(--border-color); color: #555;">
                 <span class="satisfy" style="font-size: 1.25rem;">Dica da Oficiala:</span><br>
-                Este prazo é contado em <strong>dias ${dados.info.tipo === 'uteis' ? 'úteis' : 'corridos'}</strong>. Leve o papel (ou PDF no celular) e confirme sempre a data final com seu Advogado(a) ou Defensor(a) Público(a).
+                Este prazo é contado em <strong>dias ${dados.info.tipo === 'uteis' ? 'úteis' : 'corridos'}</strong>. A <strong>Data Final</strong> é o dia em que a resposta precisa estar no processo — procure seu Advogado(a) ou a Defensoria Pública <strong>antes</strong> dessa data, levando o papel (ou PDF) e seus documentos.
             </div>`;
     }
 
@@ -1534,35 +1614,40 @@ function renderizarResultadoDias(dados) {
     resDiv.innerHTML = html;
 
     const linkApp = obterLinkSimulador();
-    let resumo = `📌 *Simulador de Prazos - TJPE*\n` +
-        `────────────────────\n` +
-        `🗓️ *DATA FINAL:* ${formatarDataBR(dados.dataFinal)} (${obterNomeDiaSemana(dados.dataFinal)})\n` +
-        `*Área:* ${dados.catTexto}\n` +
-        `*Ato:* ${dados.atoSel}\n` +
-        `*Data Inicial:* ${formatarDataBR(dados.dataInicialContagem)} | *Dia 1:* ${dados.dataDia1 ? formatarDataBR(dados.dataDia1) : '-'}\n` +
-        `*Contagem:* ${dados.qtdDias} dias ${dados.info.tipo === 'uteis' ? 'úteis' : 'corridos'}${dados.isDobro ? ' (em dobro)' : ''}\n` +
-        `*Fundamento:* ${dados.info.base}\n`;
-
+    const alertasResumo = [];
+    if (perfilAtual === 'leigo') {
+        alertasResumo.push("⏳ *Limite no processo:* Esta é a data final para a defesa/manifestação estar no processo. Procure a Defensoria ou advogado(a) *antes* dela.");
+    }
     if (dados.houveProrrogacao) {
-        resumo += `📢 *Nota:* Data final prorrogada para o próximo dia útil.\n`;
+        alertasResumo.push("📢 *Prorrogação:* Data final movida para o próximo dia útil (Art. 224, §1º CPC).");
     }
     if (dados.passaFeriasAdv) {
-        resumo += `🏖️ *Aviso:* Intercepta as férias dos advogados (19/12 a 20/01 – Art. 220 CPC).\n`;
+        alertasResumo.push("🏖️ *Férias dos advogados:* Período entre 19/12 e 20/01 (Art. 220 CPC).");
     }
     if (vencido) {
-        resumo += `⚠️ *Atenção:* Este prazo já venceu!\n`;
+        alertasResumo.push("⚠️ *Atenção:* Esta data final já passou.");
     }
 
-    if (perfilAtual === 'leigo') {
-        resumo += `────────────────────\n` +
-            `💡 *Dica da Oficiala:* Procure um advogado ou a Defensoria Pública com o mandado e seus documentos para confirmar a data final.\n` +
-            `🔗 *Calcule seu prazo também:* ${linkApp}\n` +
-            `_Simulador por Belizza Araújo - Oficiala de Justiça do TJPE_`;
-    } else {
-        resumo += `────────────────────\n` +
-            `🔗 *Acesse o Simulador:* ${linkApp}\n` +
-            `_Calculado via Simulador TJPE - Belizza Araújo_`;
-    }
+    const resumo = montarResumoVisualLaw({
+        destaqueTitulo: "🗓️ *DATA FINAL DO PRAZO*",
+        destaqueValor: `${formatarDataBR(dados.dataFinal)} (${obterNomeDiaSemana(dados.dataFinal)})`,
+        linhasResumo: [
+            { rotulo: "Área", valor: dados.catTexto },
+            { rotulo: "Ato", valor: dados.atoSel },
+            { rotulo: "Data inicial", valor: formatarDataBR(dados.dataInicialContagem) },
+            { rotulo: "Dia 1", valor: dados.dataDia1 ? formatarDataBR(dados.dataDia1) : "-" },
+            { rotulo: "Contagem", valor: `${dados.qtdDias} dias ${dados.info.tipo === 'uteis' ? 'úteis' : 'corridos'}${dados.isDobro ? ' (em dobro)' : ''}` },
+            { rotulo: "Base legal", valor: dados.info.base }
+        ],
+        alertaExtra: alertasResumo.length > 0 ? alertasResumo.join('\n') : null,
+        orientacaoFinal: perfilAtual === 'leigo'
+            ? "💡 *Dica da Oficiala:* Não deixe para a última hora — busque atendimento antes da data final com o mandado em mãos."
+            : null,
+        linkApp,
+        rodapeAssinatura: perfilAtual === 'leigo'
+            ? "Belizza Araújo – Oficiala de Justiça do TJPE"
+            : "Simulador TJPE – Belizza Araújo"
+    });
 
     ultimoCalculo = {
         titulo: `Data Final TJPE: ${dados.atoSel}`,
@@ -1610,9 +1695,9 @@ function enviarWhatsApp() {
     if (!ultimoCalculo) return;
     let mensagem = ultimoCalculo.resumoTexto;
     if (perfilAtual === 'leigo') {
-        mensagem += `\n────────────────────\n📍 *DEFENSORIA PÚBLICA DE PE:*\n` +
-            `- Endereços: https://www.defensoria.pe.def.br/enderecos/capital/\n` +
-            `- Documentos: https://www.defensoria.pe.def.br/documentacao_necessaria/`;
+        mensagem += `\n━━━━━━━━━━━━━━━━━━━━\n📍 *DEFENSORIA PÚBLICA DE PE*\n` +
+            `▪ Endereços: https://www.defensoria.pe.def.br/enderecos/capital/\n` +
+            `▪ Documentos: https://www.defensoria.pe.def.br/documentacao_necessaria/`;
     }
     const url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(mensagem);
     window.open(url, '_blank');
