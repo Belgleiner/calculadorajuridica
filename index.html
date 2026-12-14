@@ -602,6 +602,7 @@
         <ul>
             <li>A <strong>área</strong> do processo e o <strong>prazo</strong> escrito (ex: 3 dias, 15 dias).</li>
             <li>A <strong>data</strong> em que você recebeu o papel.</li>
+            <li>Se o papel marcar uma <strong>audiência</strong>, em regra você não precisa apresentar defesa antes dela — basta comparecer no dia e horário indicados.</li>
         </ul>
     </div>
 
@@ -1501,6 +1502,18 @@ function renderizarResultadoDias(dados) {
             ${subnotaLeigo}
         </div>
     `;
+
+    if (perfilAtual === 'leigo') {
+        if (dados.cat === "familia" && dados.atoSel.includes("Prisão")) {
+            html += `<div class="alerta-box alerta-vermelho">🚨 <strong>Atenção à Pensão Alimentícia (risco de prisão):</strong> Procure imediatamente a Defensoria Pública ou um(a) advogado(a). A justificativa sem comprovação de impossibilidade real pode não evitar a ordem de prisão.</div>`;
+        }
+        if (dados.cat === "imobiliario" && dados.atoSel.includes("Desocupação")) {
+            html += `<div class="alerta-box alerta-amarelo">🏠 <strong>Saída do imóvel:</strong> Este prazo não dobra pela Defensoria Pública e conta em dias corridos. Se não houver acordo ou saída no prazo, o despejo pode ser cumprido após o vencimento.</div>`;
+        }
+        if (dados.cat === "urgentes" && dados.atoSel.includes("veículo")) {
+            html += `<div class="alerta-box alerta-amarelo">🚗 <strong>Recuperação de veículo:</strong> Para reaver o bem nesse prazo de 5 dias corridos, a lei exige o pagamento do valor integral da dívida (não apenas parcelas em atraso), conforme a ordem do juiz.</div>`;
+        }
+    }
 
     if (dados.passaFeriasAdv) {
         if (perfilAtual === 'advogado') {
