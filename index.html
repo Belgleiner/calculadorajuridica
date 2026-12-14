@@ -1370,7 +1370,8 @@ function renderizarResultadoAudiencia(catTexto, atoSel, info, dataAud) {
         `· *Ato:* ${atoSel}\n`;
 
     if (perfilAtual === 'leigo') {
-        resumo += `⏳ *Antecedência:* Procure a Defensoria Pública ou um(a) advogado(a) *antes* da data da audiência.\n` +
+        resumo += `┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n` +
+            `⏳ *Antecedência:* Procure a Defensoria Pública ou um(a) advogado(a) *antes* da data da audiência.\n` +
             `💡 *Dica da Oficiala:* Compareça no dia e hora marcados com seus documentos e o mandado em mãos.\n` +
             `────────────────────\n` +
             `🔗 *Calcule seu prazo também:* ${linkApp}\n` +
@@ -1410,13 +1411,13 @@ function renderizarResultadoHoras(catTexto, atoSel, info, dataInicioHora, dataFi
                 Data Inicial: <strong>${formatarDataHoraBR(dataInicioHora)}</strong> (${info.dias} horas contínuas)
             </p>
             ${perfilAtual === 'leigo'
-                ? `<div class="subnota-vencimento">⏳ <strong>Limite do prazo:</strong> Este é o horário limite da ordem. Fale com a Defensoria Pública ou seu advogado(a) <strong>antes</strong> dele para acompanhar o cumprimento.</div>`
+                ? `<div class="subnota-vencimento">🏥 <strong>Tempo de espera pelo hospital:</strong> Esse prazo em horas serve para a parte autora saber até quando pode aguardar o cumprimento da ordem pelo hospital.</div>`
                 : ''}
         </div>
 
         <div class="alerta-box alerta-amarelo">
-            🌸 <strong>Contagem contínua (${info.dias}h):</strong><br>
-            Prazos em horas correm direto, inclusive em finais de semana, feriados e recesso. Se precisar de apoio após <strong>${formatarDataHoraBR(dataFinalHora)}</strong>, avise quem cuida do seu caso.
+            ⏳ <strong>Prazo para o cumprimento pelo hospital (${info.dias}h contínuas):</strong><br>
+            Este prazo indica o tempo que a parte autora pode esperar pelo cumprimento da liminar/ordem pelo hospital, contando as horas de forma contínua (inclusive fins de semana, feriados e recesso). Se o prazo terminar até <strong>${formatarDataHoraBR(dataFinalHora)}</strong> sem cumprimento, avise imediatamente a Defensoria Pública ou seu advogado(a).
         </div>
 
         <p style="margin: 10px 0 0 0; font-size: 0.78rem; color: #777; text-align: center;">
@@ -1434,8 +1435,10 @@ function renderizarResultadoHoras(catTexto, atoSel, info, dataInicioHora, dataFi
         `· *Contagem:* ${info.dias} horas contínuas\n`;
 
     if (perfilAtual === 'leigo') {
-        resumo += `⏳ *Antecedência:* Fale com a Defensoria Pública ou com seu advogado(a) *antes* desse horário.\n` +
-            `💡 *Dica da Oficiala:* Guarde o mandado e avise imediatamente quem acompanha o processo caso haja descumprimento.\n` +
+        resumo += `┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n` +
+            `🏥 *Espera pelo hospital:* Prazo em horas para a parte autora saber o tempo que pode aguardar o cumprimento pelo hospital.\n` +
+            `⏳ *Acompanhamento:* Fale com a Defensoria Pública ou com seu advogado(a) caso o prazo se esgote sem cumprimento.\n` +
+            `💡 *Dica da Oficiala:* Guarde o mandado e avise imediatamente quem acompanha o processo se o hospital não cumprir no prazo.\n` +
             `────────────────────\n` +
             `🔗 *Calcule seu prazo também:* ${linkApp}\n` +
             `_Simulador por Belizza Araújo - Oficiala de Justiça do TJPE_`;
@@ -1584,6 +1587,12 @@ function renderizarResultadoDias(dados) {
         `· *Data inicial:* ${formatarDataBR(dados.dataInicialContagem)} | *Dia 1:* ${dados.dataDia1 ? formatarDataBR(dados.dataDia1) : '-'}\n` +
         `· *Contagem:* ${dados.qtdDias} dias ${dados.info.tipo === 'uteis' ? 'úteis' : 'corridos'}${dados.isDobro ? ' (em dobro)' : ''}\n` +
         `· *Base legal:* ${dados.info.base}\n`;
+
+    const temOrientacoes = (perfilAtual === 'leigo') || dados.houveProrrogacao || dados.passaFeriasAdv || vencido;
+
+    if (temOrientacoes) {
+        resumo += `┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n`;
+    }
 
     if (perfilAtual === 'leigo') {
         resumo += `⏳ *Limite no processo:* Essa data é o dia em que a defesa ou manifestação precisa estar no processo. Procure a Defensoria Pública ou um(a) advogado(a) *antes* dela.\n`;
