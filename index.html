@@ -253,13 +253,6 @@
         transition: opacity 0.2s ease;
     }
 
-    .checkbox-container.bloqueado {
-        opacity: 0.65;
-        background: #f4f4f4;
-        border-style: solid;
-        border-color: #d5d5d5;
-    }
-
     .checkbox-container input[type="checkbox"] {
         width: 20px;
         height: 20px;
@@ -275,17 +268,6 @@
         cursor: pointer;
         color: var(--text-label);
         line-height: 1.4;
-    }
-
-    .aviso-bloqueio-dobro {
-        display: none;
-        margin-top: 6px;
-        padding: 6px 10px;
-        border-radius: 8px;
-        background: #fff3cd;
-        color: #856404;
-        font-size: 0.78rem;
-        font-weight: 500;
     }
 
     .nota-municipal {
@@ -622,6 +604,7 @@
             <li>A <strong>área</strong> do processo e o <strong>prazo</strong> escrito (ex: 3 dias, 15 dias).</li>
             <li>A <strong>data</strong> em que você recebeu o papel.</li>
             <li>Se o papel marcar uma <strong>audiência</strong> e também pedir <strong>defesa</strong>, o prazo da defesa passa a contar <strong>a partir da data da audiência</strong>.</li>
+        </ul>
     </div>
 
     <div id="modo-advogado-opcoes" class="box-advogado" style="display: none;">
@@ -693,15 +676,10 @@
 
     <div class="checkbox-container" id="box-dobro">
         <input type="checkbox" id="prazoDobro">
-        <div style="flex: 1;">
-            <label for="prazoDobro" id="lbl-dobro">
-                Sou assistido pela <strong>Defensoria Pública</strong> (Prazo em Dobro).<br>
-                ⚠️ Não marque em caso de prazo para pagamento, desocupar imóvel ou prazos para plano/hospital.
-            </label>
-            <div id="aviso-bloqueio-dobro" class="aviso-bloqueio-dobro">
-                🔒 Prazo em dobro desativado automaticamente para este tipo de obrigação (pagamento, desocupação ou saúde).
-            </div>
-        </div>
+        <label for="prazoDobro" id="lbl-dobro">
+            Sou assistido pela <strong>Defensoria Pública</strong> (Prazo em Dobro).<br>
+            ⚠️ Não marque em caso de prazo para pagamento, desocupar imóvel ou prazos para plano/hospital.
+        </label>
     </div>
 
     <div id="nota-feriados-municipais" class="nota-municipal" style="display: none;">
@@ -1040,7 +1018,6 @@ function mudarPerfil(perfil, salvar = true) {
         document.getElementById("secao-pos-calculo").style.display = "none";
     }
 
-    atualizarEstadoDobroLeigo();
     atualizarLabelData();
     limparSaida();
 }
@@ -1050,7 +1027,6 @@ function alternarModoAdv() {
     document.getElementById("bloco-tabela").style.display = (modo === "tabela") ? "block" : "none";
     document.getElementById("bloco-livre").style.display = (modo === "livre") ? "block" : "none";
     verificarTipoInputData();
-    atualizarEstadoDobroLeigo();
     atualizarLabelData();
 }
 
@@ -1084,41 +1060,6 @@ function atualizarLabelData() {
     }
 }
 
-function atualizarEstadoDobroLeigo() {
-    const checkbox = document.getElementById("prazoDobro");
-    const box = document.getElementById("box-dobro");
-    const aviso = document.getElementById("aviso-bloqueio-dobro");
-
-    if (perfilAtual !== 'leigo') {
-        checkbox.disabled = false;
-        box.classList.remove("bloqueado");
-        aviso.style.display = "none";
-        return;
-    }
-
-    const cat = document.getElementById("categoria").value;
-    const atoSel = document.getElementById("ato").value;
-    const textoAto = atoSel.toLowerCase();
-
-    const ehExcecaoSemDobro =
-        cat === "imobiliario" ||
-        cat === "saude" ||
-        textoAto.includes("pagar") ||
-        textoAto.includes("pagamento") ||
-        textoAto.includes("desocupação");
-
-    if (ehExcecaoSemDobro) {
-        checkbox.checked = false;
-        checkbox.disabled = true;
-        box.classList.add("bloqueado");
-        aviso.style.display = "block";
-    } else {
-        checkbox.disabled = false;
-        box.classList.remove("bloqueado");
-        aviso.style.display = "none";
-    }
-}
-
 function carregarSubcategorias() {
     const cat = document.getElementById("categoria").value;
     const ato = document.getElementById("ato");
@@ -1135,7 +1076,6 @@ function carregarSubcategorias() {
         ato.innerHTML = '<option value="">Selecione a área primeiro</option>';
     }
     verificarTipoInputData();
-    atualizarEstadoDobroLeigo();
     atualizarLabelData();
 }
 
@@ -1170,7 +1110,6 @@ function verificarTipoInputData() {
         inputDateTime.style.display = "none";
         boxDobro.style.display = "flex";
     }
-    atualizarEstadoDobroLeigo();
     atualizarLabelData();
 }
 
@@ -1224,8 +1163,7 @@ function calcular() {
 
     const modoAdv = (perfilAtual === 'advogado') ? document.getElementById("tipoCalculoAdv").value : "tabela";
     const marcoAdv = (perfilAtual === 'advogado') ? document.getElementById("marcoInicialAdv").value : "juntada";
-    const checkboxDobro = document.getElementById("prazoDobro");
-    const isDobro = !checkboxDobro.disabled && checkboxDobro.checked;
+    const isDobro = document.getElementById("prazoDobro").checked;
 
     let info = null;
     let cat = "";
