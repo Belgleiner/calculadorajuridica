@@ -640,7 +640,7 @@
             <option value="violencia">8. Violência Doméstica e Proteção (Lei Maria da Penha e Lei Henry Borel)</option>
             <option value="eca">9. Infância e Juventude (ECA - Guarda e Ato Infracional)</option>
             <option value="criminal">10. Criminal (Processos Criminais e Tribunal do Júri)</option>
-            <option value="despachos">11. Ordens Gerais do Juiz (Despachos e Decisões - ordens fora das listas acima)</option>
+            <option value="despachos">11. Outras Ordens Não Criminais (Despachos e Decisões fora das listas acima)</option>
             <option value="omissao">12. Sem prazo escrito no papel (Omissão)</option>
         </select>
 
@@ -966,7 +966,9 @@ const prazos = {
         "Cumprir ordem geral do Juiz (Manifestação simples) – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 218, §3º do CPC" },
         "Cumprir ordem específica (Prazo assinalado) – 10 dias": { dias: 10, tipo: "uteis", base: "Prazo assinalado pelo Juiz" },
         "Cumprir ordem específica (Prazo assinalado) – 15 dias": { dias: 15, tipo: "uteis", base: "Prazo assinalado pelo Juiz" }
+   "Cumprir ordem específica (Prazo assinalado) – 20 dias": { dias: 20, tipo: "uteis", base: "Prazo assinalado pelo Juiz" }
     },
+
     omissao: {
         "Sem prazo no mandado (Processo Não Criminal) – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 218, §3º do CPC" },
         "Sem prazo no mandado (Processo Criminal) – 5 dias": { dias: 5, tipo: "corridos", base: "Art. 800, §3º do CPP" }
