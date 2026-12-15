@@ -14,6 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Simulador de Prazos Judiciais – TJPE | Belizza Araújo</title>
 
+<link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#b76e79">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -90,6 +91,8 @@
         display: flex;
         justify-content: center;
         align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
         margin-bottom: 12px;
     }
 
@@ -121,6 +124,78 @@
 
     .btn-cor:hover {
         transform: scale(1.15);
+    }
+
+    /* Botão discreto de Instalação do App */
+    .btn-instalar-app {
+        display: none; /* Exibido via JS apenas se instalável e fora do modo app */
+        align-items: center;
+        gap: 6px;
+        background: var(--bg-box);
+        color: var(--text-label);
+        border: 1px solid var(--color-secondary);
+        padding: 6px 13px;
+        border-radius: 99px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+        transition: all 0.2s ease;
+    }
+
+    .btn-instalar-app:hover {
+        background: var(--color-primary);
+        color: #ffffff;
+        border-color: var(--color-primary);
+    }
+
+    /* Caixa de instrução rápida para iOS (Safari) */
+    .modal-ios-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+        padding: 16px;
+    }
+
+    .modal-ios-box {
+        background: #ffffff;
+        border-radius: 16px;
+        max-width: 380px;
+        width: 100%;
+        padding: 20px;
+        text-align: left;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+        border-top: 5px solid var(--color-primary);
+        font-size: 0.88rem;
+        color: var(--text-main);
+    }
+
+    .modal-ios-box h3 {
+        margin: 0 0 10px 0;
+        color: var(--color-primary);
+        font-size: 1.05rem;
+    }
+
+    .modal-ios-box ol {
+        margin: 0 0 14px 0;
+        padding-left: 20px;
+        line-height: 1.6;
+    }
+
+    .btn-fechar-ios {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+        background: var(--color-primary);
+        color: #ffffff;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
     }
 
     h1 {
@@ -585,6 +660,10 @@
             <div class="btn-cor" style="background: #4a7c9d;" onclick="mudarTema('tema-azul')" aria-label="Tema Azul"></div>
             <div class="btn-cor" style="background: #6c757d;" onclick="mudarTema('tema-cinza')" aria-label="Tema Cinza"></div>
         </div>
+
+        <button type="button" id="btnInstalarApp" class="btn-instalar-app" onclick="instalarApp()">
+            📲 Instalar no aparelho
+        </button>
     </div>
 
     <h1>🌸 Simulador de Prazos – TJPE</h1>
@@ -718,7 +797,65 @@
     </div>
 </div>
 
+<!-- Modal de instrução para iOS (iPhone / iPad) -->
+<div id="modalIOS" class="modal-ios-overlay" onclick="fecharModalIOS(event)">
+    <div class="modal-ios-box">
+        <h3>📲 Adicionar à Tela de Início (iPhone/iPad)</h3>
+        <p style="margin-top: 0;">Para usar o <strong>Simulador de Prazos TJPE</strong> como aplicativo no seu aparelho:</p>
+        <ol>
+            <li>Toque no ícone de <strong>Compartilhar</strong> (quadrado com seta para cima) na barra do Safari.</li>
+            <li>Role as opções e toque em <strong>"Adicionar à Tela de Início"</strong>.</li>
+            <li>Confirme tocando em <strong>"Adicionar"</strong> no canto superior direito.</li>
+        </ol>
+        <button type="button" class="btn-fechar-ios" onclick="fecharModalIOS()">Entendi</button>
+    </div>
+</div>
+
 <script>
+// --- CONTROLE DE INSTALAÇÃO PWA ---
+let eventoInstalacaoPWA = null;
+
+function estaEmModoApp() {
+    return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+
+function ehDispositivoIOS() {
+    return /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    eventoInstalacaoPWA = e;
+    if (!estaEmModoApp()) {
+        document.getElementById('btnInstalarApp').style.display = 'inline-flex';
+    }
+});
+
+window.addEventListener('appinstalled', () => {
+    eventoInstalacaoPWA = null;
+    document.getElementById('btnInstalarApp').style.display = 'none';
+});
+
+async function instalarApp() {
+    if (eventoInstalacaoPWA) {
+        eventoInstalacaoPWA.prompt();
+        const escolha = await eventoInstalacaoPWA.userChoice;
+        if (escolha.outcome === 'accepted') {
+            document.getElementById('btnInstalarApp').style.display = 'none';
+        }
+        eventoInstalacaoPWA = null;
+    } else if (ehDispositivoIOS()) {
+        document.getElementById('modalIOS').style.display = 'flex';
+    }
+}
+
+function fecharModalIOS(event) {
+    if (!event || event.target.id === 'modalIOS') {
+        document.getElementById('modalIOS').style.display = 'none';
+    }
+}
+
+// --- FUNÇÕES ORIGINAIS DO SIMULADOR ---
 function obterLinkSimulador() {
     const urlAtual = window.location.href;
     if (urlAtual && urlAtual.startsWith('http')) {
@@ -966,9 +1103,8 @@ const prazos = {
         "Cumprir ordem geral do Juiz (Manifestação simples) – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 218, §3º do CPC" },
         "Cumprir ordem específica (Prazo assinalado) – 10 dias": { dias: 10, tipo: "uteis", base: "Prazo assinalado pelo Juiz" },
         "Cumprir ordem específica (Prazo assinalado) – 15 dias": { dias: 15, tipo: "uteis", base: "Prazo assinalado pelo Juiz" },
-   "Cumprir ordem específica (Prazo assinalado) – 20 dias": { dias: 20, tipo: "uteis", base: "Prazo assinalado pelo Juiz" }
+        "Cumprir ordem específica (Prazo assinalado) – 20 dias": { dias: 20, tipo: "uteis", base: "Prazo assinalado pelo Juiz" }
     },
-
     omissao: {
         "Sem prazo no mandado (Processo Não Criminal) – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 218, §3º do CPC" },
         "Sem prazo no mandado (Processo Criminal) – 5 dias": { dias: 5, tipo: "corridos", base: "Art. 800, §3º do CPP" }
@@ -982,6 +1118,11 @@ window.addEventListener('DOMContentLoaded', () => {
     const temaSalvo = localStorage.getItem('tjpe_tema') || '';
     mudarTema(temaSalvo, false);
     mudarPerfil(perfilAtual, false);
+
+    // Exibe o botão no iOS caso ainda não tenha sido adicionado à tela inicial
+    if (ehDispositivoIOS() && !estaEmModoApp()) {
+        document.getElementById('btnInstalarApp').style.display = 'inline-flex';
+    }
 });
 
 function mudarTema(classeTema, salvar = true) {
