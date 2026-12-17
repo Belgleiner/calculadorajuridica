@@ -711,7 +711,7 @@
             <option value="">Selecione a área...</option>
             <option value="civil">1. Cível (Contratos, Cobranças e Outros)</option>
             <option value="juizado">2. Juizado Especial (Pequenas Causas)</option>
-            <option value="familia">3. Família (Pensão, Guarda, Divórcio e Curatela)</option>
+            <option value="familia">3. Família (Paternidade, Pensão, Guarda, Divórcio e Curatela)</option>
             <option value="imobiliario">4. Imobiliário (Despejo, Saída de Imóvel e Usucapião)</option>
             <option value="execucoes">5. Execução e Dívidas (Penhora, Impostos e Protestos)</option>
             <option value="urgentes">6. Busca e Apreensão (Veículos e Bens)</option>
@@ -1042,8 +1042,8 @@ const prazos = {
     civil: {
         "Defesa inicial no Processo (Contestação) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335 do CPC" },
         "Intimação apenas para comparecer à Audiência (sem prazo em dias)": { dias: 0, tipo: "audiencia", base: "Art. 334 do CPC" },
-        "Prazo após Audiência de Conciliação/Mediação sem acordo – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335, I do CPC", contaDaAudiencia: true },
-        "Responder à defesa do réu (Réplica) – 15 dias": { dias: 15, tipo: "uteis", base: "Arts. 350/351 do CPC" },
+        "Prazo após Audiência de Conciliação / Mediação sem acordo – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335, I do CPC", contaDaAudiencia: true },
+        "Responder à defesa / contestação do réu (Réplica) – 15 dias": { dias: 15, tipo: "uteis", base: "Arts. 350/351 do CPC" },
         "Recurso – Apelação (Reclamar da sentença do Juiz) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 1.003, §5º do CPC" },
         "Embargos de Declaração (Esclarecer dúvida ou erro na decisão) – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 1.023 do CPC" }
     },
@@ -1061,7 +1061,8 @@ const prazos = {
         "Falar sobre a justificativa do devedor (Atraso de Pensão) – 10 dias": { dias: 10, tipo: "uteis", base: "Art. 528, §2º do CPC" },
         "Defesa em Ação de Alimentos / Guarda / Divórcio – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335 do CPC" },
         "Defesa em Interdição / Curatela (após entrevista) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 752 do CPC", contaDaAudiencia: true },
-        "Recurso – Apelação – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 1.003, §5º do CPC" }
+      "Responder à defesa / contestação do réu (Réplica) – 15 dias": { dias: 15, tipo: "uteis", base: "Arts. 350/351 do CPC" },  
+      "Recurso – Apelação – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 1.003, §5º do CPC" }
     },
     imobiliario: {
         "Defesa (Contestação) – 15 dias": { dias: 15, tipo: "uteis", base: "Lei 8.245/91 (Lei do Inquilinato)" },
@@ -1081,7 +1082,7 @@ const prazos = {
     saude: {
         "Cumprimento de Liminar por Plano de Saúde ou Hospital – 24 horas": { dias: 24, tipo: "horas", base: "Decisão Judicial Liminar" },
         "Cumprimento de Liminar por Plano de Saúde ou Hospital – 48 horas": { dias: 48, tipo: "horas", base: "Decisão Judicial Liminar" },
-        "Informar ao Juiz se o remédio/cirurgia foi cumprido – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 218, §3º do CPC" },
+        "Informar ao Juiz se o remédio / cirurgia foi cumprido – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 218, §3º do CPC" },
         "Recurso contra negativa de Liminar (Agravo de Instrumento) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 1.003, §5º do CPC" }
     },
     violencia: {
