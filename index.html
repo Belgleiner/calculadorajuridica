@@ -761,7 +761,7 @@
         </label>
     </div>
 
-    <div id="nota-feriados-municipais" class="nota-municipal" style="display: none;">
+    <div id="nota-feriados-municipais" class="nota-municipal" >
         ℹ️ <strong>Atenção (Comarcas de PE):</strong> Este calendário contempla feriados nacionais, estaduais e atos/portarias do TJPE (2026/2027). Feriados exclusivamente municipais da comarca não integram a base estadual.
     </div>
 
@@ -1056,11 +1056,11 @@ const prazos = {
     familia: {
         "Intimação apenas para comparecer à Audiência (sem prazo em dias)": { dias: 0, tipo: "audiencia", base: "Art. 695 do CPC" },
         "Prazo após Audiência de Conciliação/Mediação – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335, I do CPC", contaDaAudiencia: true },
-        "Pagar ou justificar atraso de Pensão (sob pena de Prisão) – 3 dias": { dias: 3, tipo: "uteis", base: "Art. 528 do CPC" },
+        "Fazer defesa (contestação) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335 do CPC" },
+      "Pagar ou justificar atraso de Pensão (sob pena de Prisão) – 3 dias": { dias: 3, tipo: "uteis", base: "Art. 528 do CPC" },
         "Pagar dívida de Pensão (sob pena de Penhora) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 523 do CPC" },
         "Falar sobre a justificativa do devedor (Atraso de Pensão) – 10 dias": { dias: 10, tipo: "uteis", base: "Art. 528, §2º do CPC" },
-        "Defesa em Ação de Alimentos / Guarda / Divórcio – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335 do CPC" },
-        "Defesa em Interdição / Curatela (após entrevista) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 752 do CPC", contaDaAudiencia: true },
+               "Defesa em Interdição / Curatela (após entrevista) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 752 do CPC", contaDaAudiencia: true },
       "Responder à defesa / contestação do réu (Réplica) – 15 dias": { dias: 15, tipo: "uteis", base: "Arts. 350/351 do CPC" },  
       "Recurso – Apelação – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 1.003, §5º do CPC" }
     },
@@ -1150,7 +1150,7 @@ function mudarPerfil(perfil, salvar = true) {
     const isLeigo = (perfil === 'leigo');
     document.getElementById("instrucao-leigo").style.display = isLeigo ? "block" : "none";
     document.getElementById("modo-advogado-opcoes").style.display = isLeigo ? "none" : "block";
-    document.getElementById("nota-feriados-municipais").style.display = isLeigo ? "none" : "block";
+
 
     if (isLeigo) {
         document.getElementById("bloco-tabela").style.display = "block";
@@ -1715,8 +1715,8 @@ function renderizarResultadoDias(dados) {
             <strong>Início (Dia 1):</strong> ${dados.dataDia1 ? formatarDataBR(dados.dataDia1) : '-'}<br>
             <strong>Contagem:</strong> ${dados.qtdDias} dias ${dados.info.tipo === 'uteis' ? 'úteis' : 'corridos'}${dados.isDobro ? ' (em dobro)' : ''} |
             <strong>Base:</strong> ${dados.info.base}
-        </p>
-    `;
+  </p>
+            `;
 
     const listaMemoriaHTML = dados.memoria.map(m => `
         <div class="memoria-item">
