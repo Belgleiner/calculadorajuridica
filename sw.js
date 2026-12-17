@@ -1,4 +1,4 @@
-const CACHE_NAME = 'simulador-prazos-belizza-v3';
+const CACHE_NAME = 'simulador-prazos-belizza-v4';
 const ASSETS = [
   './',
   './index.html',
