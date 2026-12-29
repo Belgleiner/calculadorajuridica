@@ -757,7 +757,7 @@
         <input type="checkbox" id="prazoDobro">
         <label for="prazoDobro" id="lbl-dobro">
             Sou assistido pela <strong>Defensoria Pública</strong> (Prazo em Dobro).<br>
-            ⚠️ Não marque em caso de prazo para pagamento, desocupar imóvel ou prazos para plano/hospital.
+            ⚠️ Não marque em caso de prazo para pagamento, desocupar imóvel, fazer ou deixar de fazer algo ou prazos para plano/hospital.
         </label>
     </div>
 
@@ -1100,11 +1100,13 @@ const prazos = {
         "Recurso – Apelação Criminal – 5 dias": { dias: 5, tipo: "corridos", base: "Art. 593 do CPP" },
         "Manifestação geral / Juntada de documentos ou rol – 5 dias": { dias: 5, tipo: "corridos", base: "Art. 800, §3º do CPP" }
     },
-    despachos: {
-        "Cumprir ordem geral do Juiz (Manifestação simples) – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 218, §3º do CPC" },
-        "Cumprir ordem específica (Prazo assinalado) – 10 dias": { dias: 10, tipo: "uteis", base: "Prazo assinalado pelo Juiz" },
-        "Cumprir ordem específica (Prazo assinalado) – 15 dias": { dias: 15, tipo: "uteis", base: "Prazo assinalado pelo Juiz" },
-        "Cumprir ordem específica (Prazo assinalado) – 20 dias": { dias: 20, tipo: "uteis", base: "Prazo assinalado pelo Juiz" }
+        despachos: {
+        "Fazer ou parar algo urgente (Tutela com multa) – 5 dias": { dias: 5, tipo: "corridos", base: "Tutela de Urgência (Art. 537 do CPC) – contagem cautelar em dias corridos", isTutela: true },
+        "Responder ou falar no processo (Manifestação simples) – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 218, §3º do CPC" },
+        "Responder ou falar no processo (Prazo assinalado) – 10 dias": { dias: 10, tipo: "uteis", base: "Prazo assinalado pelo Juiz" },
+        "Responder ou falar no processo (Prazo assinalado) – 15 dias": { dias: 15, tipo: "uteis", base: "Prazo assinalado pelo Juiz" },
+        "Responder ou falar no processo (Prazo assinalado) – 20 dias": { dias: 20, tipo: "uteis", base: "Prazo assinalado pelo Juiz" }
+
     },
     omissao: {
         "Sem prazo no mandado (Processo Não Criminal) – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 218, §3º do CPC" },
@@ -1664,6 +1666,11 @@ function renderizarResultadoDias(dados) {
             html += `<div class="alerta-box alerta-amarelo">🚗 <strong>Recuperação de veículo:</strong> Para reaver o bem nesse prazo de 5 dias corridos, a lei exige o pagamento do valor integral da dívida (não apenas parcelas em atraso), conforme a ordem do juiz.</div>`;
         }
     }
+
+        if (dados.info && dados.info.isTutela) {
+            html += `<div class="alerta-box alerta-vermelho">⚡ <strong>Ordem para agir na vida real (não é só responder no processo):</strong> O juiz mandou <strong>fazer ou parar de fazer algo</strong> (muitas vezes com multa por dia de atraso). Por segurança, este prazo está calculado em <strong>dias corridos</strong>.Este prazo não dobra pela Defensoria Pública</div>`;
+        }
+
 
     if (dados.passaFeriasAdv) {
         if (perfilAtual === 'advogado') {
