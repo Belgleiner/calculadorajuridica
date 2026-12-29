@@ -2,6 +2,7 @@ const CACHE_NAME = 'simulador-prazos-belizza-v5';
 const ASSETS = [
   './',
   './index.html',
+  './manifest.json',
   'https://fonts.googleapis.com/css2?family=Satisfy&display=swap'
 ];
 
@@ -30,8 +31,10 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     fetch(e.request)
       .then((response) => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
+        if (response && response.status === 200 && (response.type === 'basic' || response.type === 'cors')) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
+        }
         return response;
       })
       .catch(() => caches.match(e.request))
