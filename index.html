@@ -1057,31 +1057,31 @@ const prazos = {
         "Intimação apenas para comparecer à Audiência (sem prazo em dias)": { dias: 0, tipo: "audiencia", base: "Art. 695 do CPC" },
         "Prazo após Audiência de Conciliação/Mediação – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335, I do CPC", contaDaAudiencia: true },
         "Fazer defesa (contestação) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 335 do CPC" },
-      "Pagar ou justificar atraso de Pensão (sob pena de Prisão) – 3 dias": { dias: 3, tipo: "uteis", base: "Art. 528 do CPC" },
-        "Pagar dívida de Pensão (sob pena de Penhora) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 523 do CPC" },
+        "Pagar ou justificar atraso de Pensão (sob pena de Prisão) – 3 dias": { dias: 3, tipo: "uteis", base: "Art. 528 do CPC", semDobro: true },
+        "Pagar dívida de Pensão (sob pena de Penhora) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 523 do CPC", semDobro: true },
         "Falar sobre a justificativa do devedor (Atraso de Pensão) – 10 dias": { dias: 10, tipo: "uteis", base: "Art. 528, §2º do CPC" },
-               "Defesa em Interdição / Curatela (após entrevista) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 752 do CPC", contaDaAudiencia: true },
-      "Responder à defesa / contestação do réu (Réplica) – 15 dias": { dias: 15, tipo: "uteis", base: "Arts. 350/351 do CPC" },  
-      "Recurso – Apelação – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 1.003, §5º do CPC" }
+        "Defesa em Interdição / Curatela (após entrevista) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 752 do CPC", contaDaAudiencia: true },
+        "Responder à defesa / contestação do réu (Réplica) – 15 dias": { dias: 15, tipo: "uteis", base: "Arts. 350/351 do CPC" },
+        "Recurso – Apelação – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 1.003, §5º do CPC" }
     },
     imobiliario: {
         "Defesa (Contestação) – 15 dias": { dias: 15, tipo: "uteis", base: "Lei 8.245/91 (Lei do Inquilinato)" },
-        "Desocupação voluntária (Prazo para sair do imóvel) – 30 dias": { dias: 30, tipo: "corridos", base: "Art. 63 da Lei 8.245/91" },
-        "Desocupação em liminar (Prazo fixado pelo Juiz) – 15 dias": { dias: 15, tipo: "corridos", base: "Art. 59, §1º da Lei 8.245/91" }
+        "Desocupação voluntária (Prazo para sair do imóvel) – 30 dias": { dias: 30, tipo: "corridos", base: "Art. 63 da Lei 8.245/91", semDobro: true },
+        "Desocupação em liminar (Prazo fixado pelo Juiz) – 15 dias": { dias: 15, tipo: "corridos", base: "Art. 59, §1º da Lei 8.245/91", semDobro: true }
     },
     execucoes: {
-        "Pagamento de título extrajudicial (Pagar dívida) – 3 dias": { dias: 3, tipo: "uteis", base: "Art. 829 do CPC" },
-        "Pagamento de imposto atrasado (Execução Fiscal) – 5 dias": { dias: 5, tipo: "corridos", base: "Art. 8º da Lei 6.830/80" },
+        "Pagamento de título extrajudicial (Pagar dívida) – 3 dias": { dias: 3, tipo: "uteis", base: "Art. 829 do CPC", semDobro: true },
+        "Pagamento de imposto atrasado (Execução Fiscal) – 5 dias": { dias: 5, tipo: "corridos", base: "Art. 8º da Lei 6.830/80", semDobro: true },
         "Reclamar de bloqueio de conta ou penhora de bens – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 525 ou Art. 917 do CPC" },
         "Defesa inicial na Execução (Embargos à Execução) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 915 do CPC" }
     },
     urgentes: {
-        "Pagamento integral da dívida para reaver veículo (Purgação da mora) – 5 dias": { dias: 5, tipo: "corridos", base: "Art. 3º, §2º do Dec-Lei 911/69" },
+        "Pagamento integral da dívida para reaver veículo (Purgação da mora) – 5 dias": { dias: 5, tipo: "corridos", base: "Art. 3º, §2º do Dec-Lei 911/69", semDobro: true },
         "Defesa em Busca e Apreensão (Contestação) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 3º, §3º do Dec-Lei 911/69" }
     },
     saude: {
-        "Cumprimento de Liminar por Plano de Saúde ou Hospital – 24 horas": { dias: 24, tipo: "horas", base: "Decisão Judicial Liminar" },
-        "Cumprimento de Liminar por Plano de Saúde ou Hospital – 48 horas": { dias: 48, tipo: "horas", base: "Decisão Judicial Liminar" },
+        "Cumprimento de Liminar por Plano de Saúde ou Hospital – 24 horas": { dias: 24, tipo: "horas", base: "Decisão Judicial Liminar", semDobro: true },
+        "Cumprimento de Liminar por Plano de Saúde ou Hospital – 48 horas": { dias: 48, tipo: "horas", base: "Decisão Judicial Liminar", semDobro: true },
         "Informar ao Juiz se o remédio / cirurgia foi cumprido – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 218, §3º do CPC" },
         "Recurso contra negativa de Liminar (Agravo de Instrumento) – 15 dias": { dias: 15, tipo: "uteis", base: "Art. 1.003, §5º do CPC" }
     },
@@ -1100,13 +1100,12 @@ const prazos = {
         "Recurso – Apelação Criminal – 5 dias": { dias: 5, tipo: "corridos", base: "Art. 593 do CPP" },
         "Manifestação geral / Juntada de documentos ou rol – 5 dias": { dias: 5, tipo: "corridos", base: "Art. 800, §3º do CPP" }
     },
-        despachos: {
-        "Fazer ou parar algo urgente (Tutela com multa) – 5 dias": { dias: 5, tipo: "corridos", base: "Tutela de Urgência (Art. 537 do CPC) – contagem cautelar em dias corridos", isTutela: true },
+    despachos: {
+        "Fazer ou parar algo urgente (Tutela com multa) – 5 dias": { dias: 5, tipo: "corridos", base: "Tutela de Urgência (Art. 537 do CPC) – contagem cautelar em dias corridos", isTutela: true, semDobro: true },
         "Responder ou falar no processo (Manifestação simples) – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 218, §3º do CPC" },
         "Responder ou falar no processo (Prazo assinalado) – 10 dias": { dias: 10, tipo: "uteis", base: "Prazo assinalado pelo Juiz" },
         "Responder ou falar no processo (Prazo assinalado) – 15 dias": { dias: 15, tipo: "uteis", base: "Prazo assinalado pelo Juiz" },
         "Responder ou falar no processo (Prazo assinalado) – 20 dias": { dias: 20, tipo: "uteis", base: "Prazo assinalado pelo Juiz" }
-
     },
     omissao: {
         "Sem prazo no mandado (Processo Não Criminal) – 5 dias": { dias: 5, tipo: "uteis", base: "Art. 218, §3º do CPC" },
@@ -1153,17 +1152,17 @@ function mudarPerfil(perfil, salvar = true) {
     document.getElementById("instrucao-leigo").style.display = isLeigo ? "block" : "none";
     document.getElementById("modo-advogado-opcoes").style.display = isLeigo ? "none" : "block";
 
-
     if (isLeigo) {
         document.getElementById("bloco-tabela").style.display = "block";
         document.getElementById("bloco-livre").style.display = "none";
-        document.getElementById("lbl-dobro").innerHTML = "Sou assistido pela <strong>Defensoria Pública</strong> (Prazo em Dobro).<br>⚠️ Não marque em caso de prazo para pagamento, desocupar imóvel ou prazos para plano/hospital.";
+        document.getElementById("lbl-dobro").innerHTML = "Sou assistido pela <strong>Defensoria Pública</strong> (Prazo em Dobro).<br>⚠️ Não marque em caso de prazo para pagamento, desocupar imóvel, fazer ou deixar de fazer algo ou prazos para plano/hospital.";
     } else {
         alternarModoAdv();
         document.getElementById("lbl-dobro").innerHTML = "Aplicar <strong>Prazo em Dobro</strong> (Art. 229 CPC – Litisconsortes com procuradores distintos / Defensoria Pública / Fazenda Pública / Ministério Público).";
         document.getElementById("secao-pos-calculo").style.display = "none";
     }
 
+    verificarTipoInputData();
     atualizarLabelData();
     limparSaida();
 }
@@ -1242,15 +1241,23 @@ function verificarTipoInputData() {
     const inputDate = document.getElementById("data");
     const inputDateTime = document.getElementById("dataHora");
     const boxDobro = document.getElementById("box-dobro");
+    const checkDobro = document.getElementById("prazoDobro");
 
     if (info && info.tipo === "horas") {
         inputDate.style.display = "none";
         inputDateTime.style.display = "block";
         boxDobro.style.display = "none";
+        checkDobro.checked = false;
     } else if (info && info.tipo === "audiencia") {
         inputDate.style.display = "block";
         inputDateTime.style.display = "none";
         boxDobro.style.display = "none";
+        checkDobro.checked = false;
+    } else if (info && (info.isTutela || info.semDobro)) {
+        inputDate.style.display = "block";
+        inputDateTime.style.display = "none";
+        boxDobro.style.display = "none";
+        checkDobro.checked = false;
     } else {
         inputDate.style.display = "block";
         inputDateTime.style.display = "none";
@@ -1309,7 +1316,7 @@ function calcular() {
 
     const modoAdv = (perfilAtual === 'advogado') ? document.getElementById("tipoCalculoAdv").value : "tabela";
     const marcoAdv = (perfilAtual === 'advogado') ? document.getElementById("marcoInicialAdv").value : "juntada";
-    const isDobro = document.getElementById("prazoDobro").checked;
+    const marcouDobro = document.getElementById("prazoDobro").checked;
 
     let info = null;
     let cat = "";
@@ -1397,6 +1404,8 @@ function calcular() {
         });
     }
 
+    const semDobro = Boolean(info.isTutela || info.semDobro);
+    const isDobro = marcouDobro && !semDobro;
     const qtdDias = isDobro ? info.dias * 2 : info.dias;
     let cursor = new Date(dataInicialContagem.getTime());
     let dataDia1 = null;
@@ -1467,6 +1476,7 @@ function calcular() {
         info,
         qtdDias,
         isDobro,
+        semDobro,
         dataDisponibilizacao,
         dataInicialContagem,
         dataDia1,
@@ -1570,6 +1580,10 @@ function renderizarResultadoHoras(catTexto, atoSel, info, dataInicioHora, dataFi
             Este prazo indica o tempo que a parte autora pode esperar pelo cumprimento da liminar/ordem pelo hospital, contando as horas de forma contínua (inclusive fins de semana, feriados e recesso). Se o prazo terminar até <strong>${formatarDataHoraBR(dataFinalHora)}</strong> sem cumprimento, avise imediatamente a Defensoria Pública ou seu advogado(a).
         </div>
 
+        <div class="alerta-box alerta-azul">
+            ℹ️ <strong>Sem prazo em dobro:</strong> Este prazo não dobra pela Defensoria Pública.
+        </div>
+
         <p style="margin: 10px 0 0 0; font-size: 0.78rem; color: #777; text-align: center;">
             <strong>Base Legal:</strong> ${info.base}
         </p>
@@ -1655,22 +1669,28 @@ function renderizarResultadoDias(dados) {
         </div>
     `;
 
+    let jaAvisouSemDobro = false;
     if (perfilAtual === 'leigo') {
         if (dados.cat === "familia" && dados.atoSel.includes("Prisão")) {
             html += `<div class="alerta-box alerta-vermelho">🚨 <strong>Atenção à Pensão Alimentícia (risco de prisão):</strong> Procure imediatamente a Defensoria Pública ou um(a) advogado(a). A justificativa sem comprovação de impossibilidade real pode não evitar a ordem de prisão.</div>`;
         }
         if (dados.cat === "imobiliario" && dados.atoSel.includes("Desocupação")) {
             html += `<div class="alerta-box alerta-amarelo">🏠 <strong>Saída do imóvel:</strong> Este prazo não dobra pela Defensoria Pública e conta em dias corridos. Se não houver acordo ou saída no prazo, o despejo pode ser cumprido após o vencimento.</div>`;
+            jaAvisouSemDobro = true;
         }
         if (dados.cat === "urgentes" && dados.atoSel.includes("veículo")) {
             html += `<div class="alerta-box alerta-amarelo">🚗 <strong>Recuperação de veículo:</strong> Para reaver o bem nesse prazo de 5 dias corridos, a lei exige o pagamento do valor integral da dívida (não apenas parcelas em atraso), conforme a ordem do juiz.</div>`;
         }
     }
 
-        if (dados.info && dados.info.isTutela) {
-            html += `<div class="alerta-box alerta-vermelho">⚡ <strong>Ordem para agir na vida real (não é só responder no processo):</strong> O juiz mandou <strong>fazer ou parar de fazer algo</strong> (muitas vezes com multa por dia de atraso). Por segurança, este prazo está calculado em <strong>dias corridos</strong>.Este prazo não dobra pela Defensoria Pública</div>`;
-        }
+    if (dados.info && dados.info.isTutela) {
+        html += `<div class="alerta-box alerta-vermelho">⚡ <strong>Ordem para agir na vida real (não é só responder no processo):</strong> O juiz mandou <strong>fazer ou parar de fazer algo</strong> (muitas vezes com multa por dia de atraso). Por segurança, este prazo está calculado em <strong>dias corridos</strong>. Este prazo não dobra pela Defensoria Pública.</div>`;
+        jaAvisouSemDobro = true;
+    }
 
+    if (dados.semDobro && !jaAvisouSemDobro) {
+        html += `<div class="alerta-box alerta-azul">ℹ️ <strong>Sem prazo em dobro:</strong> Este prazo não dobra pela Defensoria Pública.</div>`;
+    }
 
     if (dados.passaFeriasAdv) {
         if (perfilAtual === 'advogado') {
@@ -1722,8 +1742,8 @@ function renderizarResultadoDias(dados) {
             <strong>Início (Dia 1):</strong> ${dados.dataDia1 ? formatarDataBR(dados.dataDia1) : '-'}<br>
             <strong>Contagem:</strong> ${dados.qtdDias} dias ${dados.info.tipo === 'uteis' ? 'úteis' : 'corridos'}${dados.isDobro ? ' (em dobro)' : ''} |
             <strong>Base:</strong> ${dados.info.base}
-  </p>
-            `;
+        </p>
+    `;
 
     const listaMemoriaHTML = dados.memoria.map(m => `
         <div class="memoria-item">
@@ -1754,12 +1774,15 @@ function renderizarResultadoDias(dados) {
         `· *Contagem:* ${dados.qtdDias} dias ${dados.info.tipo === 'uteis' ? 'úteis' : 'corridos'}${dados.isDobro ? ' (em dobro)' : ''}\n` +
         `· *Base legal:* ${dados.info.base}\n`;
 
-    const temOrientacoes = (perfilAtual === 'leigo') || dados.houveProrrogacao || dados.passaFeriasAdv || vencido;
+    const temOrientacoes = (perfilAtual === 'leigo') || dados.houveProrrogacao || dados.passaFeriasAdv || vencido || dados.semDobro;
 
     if (temOrientacoes) {
         resumo += `┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n`;
     }
 
+    if (dados.semDobro) {
+        resumo += `ℹ️ *Prazo simples:* Este prazo não dobra pela Defensoria Pública.\n`;
+    }
     if (perfilAtual === 'leigo') {
         resumo += `⏳ *Prazo final para agir:* Essa data é o último dia para sua defesa ou manifestação chegar ao processo. Procure a Defensoria Pública ou um(a) advogado(a) *antes* dela.\n`;
     }
